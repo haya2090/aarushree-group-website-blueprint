@@ -75,10 +75,6 @@ export function AarushreeHomepage() {
       </section>
 
       <section className="office section-pad" id="office">
-        <div className="office-photo-wrap">
-          <img className="office-photo" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-11-24%20at%2010.19.48%20%281%29-JoXC1sowyJHzFAB8rz0zVZ3mLkx6kg.jpeg" alt="Aarushree Group's local office sign with realty, interiors, renovation and contact details" loading="lazy" />
-          <span className="office-photo-caption">AARUSHREE REALTY · VIRAR WEST</span>
-        </div>
         <div className="office-copy">
           <span className="section-kicker">YOUR LOCAL PROPERTY TEAM</span>
           <h2>Rooted in <em>Virar West.</em></h2>
@@ -113,7 +109,6 @@ export function AarushreeHomepage() {
             <section className="fee-group"><h3>Rental renewal</h3><div className="fee-row"><span>1-year agreement</span><strong>0.5%</strong></div><div className="fee-row"><span>2-year agreement</span><strong>1%</strong></div></section>
             <p className="fee-note">The posted fee schedule states these charges are fixed and non-negotiable for buyers and rental clients.</p>
           </div>
-          <img className="fee-notice-photo" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-11-24%20at%2010.19.48-gjnBQwJwLrVKjor0cmirNIH5RP3SLl.jpeg" alt="Aarushree Realty & Interiors brokerage fee notice showing sale, rental and renewal rates" loading="lazy" />
         </div>
       </section>
 

@@ -121,10 +121,8 @@ h1, h2, h3, p { margin-top: 0; }
 
 .hero-video { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
 .hero-caption a { color: rgba(255,255,255,.72); text-decoration: underline; text-underline-offset: 3px; }
-.office { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(38px, 8vw, 110px); align-items: center; padding-top: 100px; padding-bottom: 110px; background: #191916; }
-.office-photo-wrap { position: relative; overflow: hidden; background: #27251f; }
-.office-photo { display: block; width: 100%; max-height: 580px; object-fit: cover; object-position: center 24%; }
-.office-photo-caption { position: absolute; right: 0; bottom: 0; padding: 13px 16px; background: #d6b36a; color: #171611; font-size: 8px; letter-spacing: .14em; }
+.office { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding-top: 100px; padding-bottom: 110px; background: #191916; }
+.office-copy { width: 100%; max-width: 760px; }
 .office-copy h2 { margin: 22px 0 15px; font: 400 clamp(42px, 4.5vw, 64px)/1.09 'Playfair Display',serif; letter-spacing: -.035em; }
 .office-copy h2 em { color: #d6b36a; }
 .office-copy > p { max-width: 430px; color: #aaa69c; font-size: 12px; line-height: 1.8; }
@@ -137,7 +135,7 @@ h1, h2, h3, p { margin-top: 0; }
 .office-hours strong { color: #eee9dc; font-weight: 500; }
 .brokerage { padding-top: 108px; padding-bottom: 118px; }
 .brokerage-heading { margin-bottom: 48px; }
-.brokerage-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(200px, .7fr); gap: 42px; align-items: start; }
+.brokerage-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 42px; align-items: start; }
 .fee-groups { display: grid; gap: 14px; }
 .fee-group { padding: 22px 25px; border: 1px solid #39372f; background: #191916; }
 .fee-group h3 { margin: 0 0 15px; color: #d6b36a; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
@@ -147,6 +145,5 @@ h1, h2, h3, p { margin-top: 0; }
 .fee-row { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-top: 1px solid #39372f; color: #aaa69c; font-size: 11px; }
 .fee-row strong { color: #f1eee7; font-weight: 500; text-align: right; }
 .fee-note { max-width: 520px; margin: 3px 0 0; color: #8f8b81; font-size: 10px; line-height: 1.7; }
-.fee-notice-photo { display: block; width: 100%; max-height: 620px; object-fit: cover; object-position: center 20%; }
 @media (max-width: 900px) { .office { gap: 32px; } .brokerage-layout { gap: 24px; } .office-contact { grid-template-columns: 1fr; } }
-@media (max-width: 640px) { .hero-video { object-position: 58% center; } .hero-caption { flex-wrap: wrap; gap: 8px 16px; bottom: 24px; } .office { grid-template-columns: 1fr; gap: 31px; padding-top: 70px; padding-bottom: 76px; } .office-photo { max-height: 420px; } .office-copy h2 { font-size: 48px; } .office-contact { grid-template-columns: 1fr 1fr; font-size: 10px; } .brokerage { padding-top: 76px; padding-bottom: 82px; } .brokerage-layout { grid-template-columns: 1fr; gap: 24px; } .brokerage-heading { align-items: flex-start; flex-direction: column; gap: 10px; } .fee-group { padding: 19px 17px; } .fee-group > p { display: block; } .fee-group > strong { margin: 11px 0 0; } .fee-notice-photo { max-height: 470px; object-position: center 18%; } }
+@media (max-width: 640px) { .hero-video { object-position: 58% center; } .hero-caption { flex-wrap: wrap; gap: 8px 16px; bottom: 24px; } .office { grid-template-columns: 1fr; padding-top: 70px; padding-bottom: 76px; } .office-copy h2 { font-size: 48px; } .office-contact { grid-template-columns: 1fr 1fr; font-size: 10px; } .brokerage { padding-top: 76px; padding-bottom: 82px; } .brokerage-layout { grid-template-columns: 1fr; gap: 24px; } .brokerage-heading { align-items: flex-start; flex-direction: column; gap: 10px; } .fee-group { padding: 19px 17px; } .fee-group > p { display: block; } .fee-group > strong { margin: 11px 0 0; } }
