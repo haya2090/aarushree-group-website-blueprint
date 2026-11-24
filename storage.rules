@@ -1,0 +1,9 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Uploads are validated and authorized by the server; public image URLs use Firebase download tokens.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

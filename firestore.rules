@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The website accesses Firestore only through authenticated server routes using the Admin SDK.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

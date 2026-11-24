@@ -4,7 +4,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: "Aarushree Group | Real Estate, Thoughtfully Considered",
-  description: "Discover thoughtfully selected residential, luxury, commercial and investment properties with Aarushree Group. A more personal property journey across Mumbai, Thane and Navi Mumbai.",
+  description: "Find verified property listings to buy, rent or invest across Virar, Nalasopara, Vasai and Mumbai with Aarushree Group. Search homes, commercial property and schedule visits.",
   generator: 'v0.app',
   icons: {
     icon: [
@@ -28,6 +28,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: 'dark',
   themeColor: '#11110f',
+  initialScale: 1,
 }
 
 export default function RootLayout({
