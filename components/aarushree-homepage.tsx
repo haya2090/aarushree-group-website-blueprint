@@ -41,7 +41,7 @@ export function AarushreeHomepage() {
           <span className="brand-copy"><strong>AARUSHREE</strong><small>G R O U P</small></span>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
-          <Link href="/about">Our approach</Link><Link href="/properties">Properties</Link><Link href="/buy">Buy</Link><Link href="/rent">Rent</Link><Link href="/commercial">Commercial</Link><Link href="/contact">Contact</Link>
+          <Link href="/about">Our approach</Link><Link href="/properties">Properties</Link><Link href="/buy">Buy</Link><Link href="/rent">Rent</Link><Link href="/commercial">Commercial</Link><Link href="/investment">Investment</Link><Link href="/gallery">Gallery</Link><Link href="/contact">Contact</Link>
         </nav>
         <div className="header-account-links"><Link className="header-login" href="/login">Log in</Link><Link className="header-cta" href="/signup">Sign up <ArrowUpRight aria-hidden="true" /></Link></div>
         <button className="mobile-menu" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)} type="button">{menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
