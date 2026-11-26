@@ -77,7 +77,7 @@ export function AarushreeHomepage() {
       <section className="story section-pad" id="story">
         <div className="story-label"><span className="section-kicker">01 — OUR APPROACH</span><span className="story-line" /></div>
         <div className="story-copy"><h2>Real estate,<br />with a more <em>personal</em> touch.</h2><div className="story-bottom"><p>Finding the right property is about more than an address. It&apos;s about understanding what matters to you, then making every step feel clear, considered and truly yours.</p><Link className="underlined-link" href="/about">Get to know us <ArrowUpRight aria-hidden="true" /></Link></div></div>
-        <div className="story-image"><Image src="/aarushree-hero.png" alt="Architectural details of a modern residence" fill sizes="(max-width: 800px) 100vw, 42vw" /><div className="image-note">A considered approach, at every step</div></div>
+        <div className="story-image"><Image src="/real-estate-story.png" alt="Exterior of a residential apartment community with landscaped grounds" fill sizes="(max-width: 800px) 100vw, 42vw" /><div className="image-note">A considered approach, at every step</div></div>
       </section>
 
       <section className="office section-pad" id="office">
