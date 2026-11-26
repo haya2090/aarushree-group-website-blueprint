@@ -119,17 +119,17 @@ h1, h2, h3, p { margin-top: 0; }
 @media (max-width: 640px) { .site-header { height: 72px; } .desktop-nav, .header-cta { display: none; } .mobile-menu { display: block; padding: 8px; } .mobile-menu svg { width: 22px; height: 22px; } .mobile-nav { position: absolute; top: 72px; right: 0; left: 0; display: flex; flex-direction: column; padding: 10px 7% 20px; border-bottom: 1px solid #4b483e; background: rgba(17,17,15,.98); } .mobile-nav a { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #302f2a; color: #f1eee7; font-size: 12px; } .mobile-nav a:last-child { border-bottom: 0; } .mobile-nav svg { width: 15px; color: #d6b36a; } .hero { min-height: 690px; min-height: 88svh; padding: 130px 7% 105px; } .hero-image { object-position: 62% center; } .hero-shade { background: linear-gradient(90deg,rgba(12,13,12,.83),rgba(12,13,12,.5) 70%,rgba(12,13,12,.25)),linear-gradient(0deg,rgba(12,13,12,.45),transparent 36%); } .hero h1 { font-size: clamp(56px,14vw,79px); } .hero-description { font-size: 12px; } .hero-caption { right: 7%; left: 7%; font-size: 7px; } .hero-vertical { right: 3%; font-size: 7px; } .hero-actions { align-items: flex-start; flex-direction: column; gap: 18px; } .search-band { padding: 27px 7%; } .search-fields { grid-template-columns: 1fr 1fr 43px; row-gap: 21px; } .search-fields label { padding: 3px 11px; } .search-fields label:nth-child(2) { border-left: 0; padding-left: 0; } .search-fields label:nth-child(3) { grid-column: 1/3; border-left: 0; padding-left: 0; } .search-fields label svg { right: 10px; } .search-fields label:nth-child(2) svg { right: 0; } .search-button { grid-column: 3; grid-row: 2; width: 43px; height: 43px; } .section-pad { padding-right: 7%; padding-left: 7%; } .story { grid-template-columns: 1fr; gap: 25px; padding-top: 79px; padding-bottom: 82px; } .story-label { grid-column: auto; } .story-copy h2, .section-heading h2 { font-size: 48px; } .story-bottom { margin-top: 25px; } .story-image { min-height: 265px; } .listings { padding-top: 75px; padding-bottom: 82px; } .section-heading { align-items: flex-start; flex-direction: column; gap: 17px; } .section-heading > p { margin-bottom: 0; } .listing-empty { min-height: 300px; margin-top: 33px; padding: 40px 19px; } .empty-content h3 { font-size: 23px; } .categories { padding-top: 79px; padding-bottom: 83px; } .categories-heading { margin-bottom: 32px; } .category-grid { grid-template-columns: 1fr 1fr; } .category-card { min-height: 166px; padding: 17px 13px; border-bottom: 1px solid #454238; } .category-card:nth-child(odd) { border-left: 1px solid #454238; } .category-card:nth-child(even) { border-right: 1px solid #454238; } .category-card h3 { font-size: 21px; } .category-card p { max-width: 120px; font-size: 9px; line-height: 1.5; } .category-arrow { right: 12px; bottom: 17px; opacity: 1; transform: none; } .contact { padding-top: 26px; padding-bottom: 52px; } .contact-top { gap: 16px; } .contact-index { max-width: 120px; text-align: right; line-height: 1.5; } .contact-main { align-items: flex-start; flex-direction: column; padding-top: 35px; } .contact-main h2 { font-size: 61px; } .contact-action { max-width: 100%; } .site-footer { grid-template-columns: 1fr; gap: 17px; padding: 28px 7%; } .footer-links { flex-wrap: wrap; gap: 14px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
-/* A shared architectural backdrop ties the homepage together while keeping its content legible. */
+/* Keep the architecture visible under a soft charcoal wash, with crisp white type. */
 .site-shell > section:not(.hero):not(.search-band):not(.contact) {
-  background-color: #fff;
-  background-image: linear-gradient(rgba(255,255,255,.93), rgba(255,255,255,.93)), url('/aarushree-background.png');
+  background-color: #171613;
+  background-image: linear-gradient(rgba(17,17,15,.66), rgba(17,17,15,.66)), url('/aarushree-background.png');
   background-position: center;
   background-size: cover;
-  color: #171611;
+  color: #f5f2eb;
 }
 .site-shell > section:not(.hero):not(.search-band):not(.contact) h2,
 .site-shell > section:not(.hero):not(.search-band):not(.contact) h3,
-.site-shell > section:not(.hero):not(.search-band):not(.contact) .faq-list summary { color: #171611; }
+.site-shell > section:not(.hero):not(.search-band):not(.contact) .faq-list summary { color: #f5f2eb; }
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .story-bottom p,
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .section-heading > p,
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .office-copy > p,
@@ -142,13 +142,13 @@ h1, h2, h3, p { margin-top: 0; }
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .faq-list details p,
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .fee-group > p,
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .fee-row,
-.site-shell > section:not(.hero):not(.search-band):not(.contact) .fee-note { color: #514e46; }
+.site-shell > section:not(.hero):not(.search-band):not(.contact) .fee-note { color: rgba(245,242,235,.78); }
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .category-card,
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .trust-card,
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .testimonial-card,
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .fee-group {
-  border-color: rgba(23,22,17,.15);
-  background: rgba(255,255,255,.72);
+  border-color: rgba(245,242,235,.2);
+  background: rgba(17,17,15,.56);
 }
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .category-grid,
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .category-card,
@@ -156,9 +156,9 @@ h1, h2, h3, p { margin-top: 0; }
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .faq-list details,
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .fee-row,
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .office-contact {
-  border-color: rgba(23,22,17,.16);
+  border-color: rgba(245,242,235,.2);
 }
-.site-shell > section:not(.hero):not(.search-band):not(.contact) .category-card:hover { background: rgba(255,255,255,.94); }
+.site-shell > section:not(.hero):not(.search-band):not(.contact) .category-card:hover { background: rgba(17,17,15,.78); }
 
 .hero-video { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
 .hero-caption a { color: rgba(255,255,255,.72); text-decoration: underline; text-underline-offset: 3px; }
