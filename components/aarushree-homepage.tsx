@@ -49,9 +49,9 @@ export function AarushreeHomepage() {
       </header>
 
       <section className="hero" id="top" aria-labelledby="hero-title">
-        <Image className="hero-image" src="/aarushree-hero.png" alt="Contemporary residential architecture at dusk" fill priority loading="eager" sizes="100vw" />
-        <video ref={videoRef} className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="/aarushree-hero.png" aria-hidden="true">
-          <source src="https://videos.pexels.com/video-files/3773486/3773486-hd_1920_1080_30fps.mp4" type="video/mp4" />
+        <Image className="hero-image" src="/real-estate-hero.png" alt="Modern residential apartments with landscaped grounds at dusk" fill priority loading="eager" sizes="100vw" />
+        <video ref={videoRef} className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="/real-estate-hero.png" aria-hidden="true">
+          <source src="https://videos.pexels.com/video-files/18005655/18005655-hd_1920_1080_30fps.mp4" type="video/mp4" />
         </video>
         <div className="hero-shade" />
         <div className="hero-content">
@@ -60,7 +60,7 @@ export function AarushreeHomepage() {
           <p className="hero-description">Thoughtful guidance. Considered spaces.<br className="desktop-break" /> A better way to find what comes next.</p>
           <div className="hero-actions"><a className="button-gold" href="#properties">Explore properties <ArrowUpRight aria-hidden="true" /></a><a className="button-text" href="#story">Discover our story <ArrowDown aria-hidden="true" /></a></div>
         </div>
-        <div className="hero-caption"><span>01 / 04</span><span>VIRAR · NALASOPARA · VASAI · MUMBAI</span><a href="https://www.pexels.com/video/interior-design-of-a-modern-house-3773486/" target="_blank" rel="noreferrer">Modern home film · Pexels</a></div>
+        <div className="hero-caption"><span>PROPERTY FILM</span><span>VIRAR · NALASOPARA · VASAI · MUMBAI</span><a href="https://www.pexels.com/video/aerial-view-of-apartments-18005655/" target="_blank" rel="noreferrer">Aerial apartments · Pexels</a></div>
         <div className="hero-vertical">A MORE PERSONAL PROPERTY JOURNEY</div>
       </section>
 
