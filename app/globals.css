@@ -122,9 +122,6 @@ h1, h2, h3, p { margin-top: 0; }
 /* Keep the architecture visible under a soft charcoal wash, with crisp white type. */
 .site-shell > section:not(.hero):not(.search-band):not(.contact) {
   background-color: #171613;
-  background-image: linear-gradient(90deg, rgba(17,17,15,.78) 0%, rgba(17,17,15,.46) 100%), url('/real-estate-background.png');
-  background-position: center;
-  background-size: cover;
   color: #f5f2eb;
 }
 .site-shell > section:not(.hero):not(.search-band):not(.contact) h2,
@@ -159,6 +156,45 @@ h1, h2, h3, p { margin-top: 0; }
   border-color: rgba(245,242,235,.2);
 }
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .category-card:hover { background: rgba(17,17,15,.78); }
+
+.search-intro {
+  min-height: 68px;
+  padding: 12px 15px;
+  background-image: linear-gradient(90deg, rgba(17,17,15,.78), rgba(17,17,15,.42)), url('/real-estate-search.webp');
+  background-position: center;
+  background-size: cover;
+  color: #f5f2eb;
+}
+.search-intro .section-kicker { color: rgba(245,242,235,.78); }
+.search-intro p { color: #f5f2eb; }
+
+.office,
+.listings,
+.categories,
+.trust-section,
+.testimonials,
+.faq-section,
+.brokerage,
+.contact {
+  background-color: #171613;
+  background-position: center;
+  background-size: cover;
+}
+
+.listings { background-image: linear-gradient(90deg, rgba(17,17,15,.82), rgba(17,17,15,.5)), url('/real-estate-listings.webp'); }
+.categories { background-image: linear-gradient(90deg, rgba(17,17,15,.82), rgba(17,17,15,.5)), url('/real-estate-categories.webp'); }
+
+.testimonials { background-image: linear-gradient(90deg, rgba(17,17,15,.82), rgba(17,17,15,.5)), url('/real-estate-testimonials.webp'); }
+
+.brokerage { background-image: linear-gradient(90deg, rgba(17,17,15,.82), rgba(17,17,15,.5)), url('/real-estate-brokerage.webp'); }
+.contact {
+  background-image: linear-gradient(90deg, rgba(17,17,15,.76), rgba(17,17,15,.58)), url('/real-estate-contact.webp');
+  color: #f5f2eb;
+}
+.contact-top { border-color: rgba(245,242,235,.3); }
+.contact-top .section-kicker,
+.contact-index,
+.contact-note { color: rgba(245,242,235,.78); }
 
 .hero-video { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
 .hero-caption a { color: rgba(255,255,255,.72); text-decoration: underline; text-underline-offset: 3px; }
@@ -433,6 +469,22 @@ h1, h2, h3, p { margin-top: 0; }
 .admin-edit-form input, .admin-edit-form textarea, .lead-note-form textarea, .reschedule-form input { min-height: 34px; border: 1px solid #454239; padding: 7px; background: #171613; color: #f1eee7; font: 10px 'DM Sans',sans-serif; }
 .admin-edit-form .admin-wide-field { grid-column: 1/-1; }
 .admin-edit-form .portal-button { grid-column: 1/-1; min-height: 38px; }
+
+.office {
+  background-image: linear-gradient(90deg, rgba(17,17,15,.82), rgba(17,17,15,.5)), url('/real-estate-office.webp');
+  background-position: center;
+  background-size: cover;
+}
+.trust-section {
+  background-image: linear-gradient(90deg, rgba(17,17,15,.82), rgba(17,17,15,.5)), url('/real-estate-guidance.webp');
+  background-position: center;
+  background-size: cover;
+}
+.faq-section {
+  background-image: linear-gradient(90deg, rgba(17,17,15,.82), rgba(17,17,15,.5)), url('/real-estate-faq.webp');
+  background-position: center;
+  background-size: cover;
+}
 .lead-note-form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-top: 9px; }
 .lead-note-form label { flex: 1 1 220px; }
 .lead-note-form textarea { width: 100%; }
