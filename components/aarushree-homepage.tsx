@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import useSWR from "swr"
@@ -16,22 +16,17 @@ const categories = [
   { number: "04", name: "Investment", detail: "Opportunities with perspective", icon: ShieldCheck, href: "/investment" },
 ]
 
+const heroScenes = [
+  { src: "/real-estate-hero.png", alt: "Residential homes at dusk" },
+  { src: "/real-estate-categories.webp", alt: "Retail and commercial spaces on a Mumbai street" },
+  { src: "/real-estate-guidance.webp", alt: "Home buyers viewing a property with an advisor" },
+  { src: "/real-estate-land.png", alt: "Open land plot near Virar" },
+]
+
 export function AarushreeHomepage() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const videoRef = useRef<HTMLVideoElement>(null)
   const { data: settingsData } = useSWR("/api/settings", async (url: string) => fetch(url).then((response) => response.json()))
   const settings = settingsData?.settings ?? defaultBusinessSettings
-
-  useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const updatePlayback = () => {
-      if (reduceMotion.matches) videoRef.current?.pause()
-      else videoRef.current?.play().catch(() => undefined)
-    }
-    updatePlayback()
-    reduceMotion.addEventListener("change", updatePlayback)
-    return () => reduceMotion.removeEventListener("change", updatePlayback)
-  }, [])
 
   return (
     <main className="site-shell">
@@ -49,10 +44,9 @@ export function AarushreeHomepage() {
       </header>
 
       <section className="hero" id="top" aria-labelledby="hero-title">
-        <Image className="hero-image" src="/real-estate-hero.png" alt="Modern residential apartments with landscaped grounds at dusk" fill priority loading="eager" sizes="100vw" />
-        <video ref={videoRef} className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="/real-estate-hero.png" aria-hidden="true">
-          <source src="https://videos.pexels.com/video-files/18005655/18005655-hd_1920_1080_30fps.mp4" type="video/mp4" />
-        </video>
+        <div className="hero-reel" aria-hidden="true">
+          {heroScenes.map((scene, index) => <Image key={scene.src} className="hero-scene" src={scene.src} alt={scene.alt} fill priority={index === 0} loading={index === 0 ? "eager" : "lazy"} sizes="100vw" />)}
+        </div>
         <div className="hero-shade" />
         <div className="hero-content">
           <p className="eyebrow"><span /> AARUSHREE GROUP <i>·</i> REAL ESTATE</p>
@@ -60,7 +54,7 @@ export function AarushreeHomepage() {
           <p className="hero-description">Thoughtful guidance. Considered spaces.<br className="desktop-break" /> A better way to find what comes next.</p>
           <div className="hero-actions"><a className="button-gold" href="#properties">Explore properties <ArrowUpRight aria-hidden="true" /></a><a className="button-text" href="#story">Discover our story <ArrowDown aria-hidden="true" /></a></div>
         </div>
-        <div className="hero-caption"><span>PROPERTY FILM</span><span>VIRAR · NALASOPARA · VASAI · MUMBAI</span><a href="https://www.pexels.com/video/aerial-view-of-apartments-18005655/" target="_blank" rel="noreferrer">Aerial apartments · Pexels</a></div>
+        <div className="hero-caption"><span>PROPERTY COLLECTION</span><span>HOMES · SHOPS · OFFICES · OPEN LAND</span><span>VIRAR · NALASOPARA · VASAI · MUMBAI</span></div>
         <div className="hero-vertical">A MORE PERSONAL PROPERTY JOURNEY</div>
       </section>
 
