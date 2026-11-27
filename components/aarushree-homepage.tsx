@@ -43,7 +43,23 @@ export function AarushreeHomepage() {
         {menuOpen && <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">{[["Our approach", "/about"], ["Properties", "/properties"], ["Buy", "/buy"], ["Rent", "/rent"], ["Commercial", "/commercial"], ["Investment", "/investment"], ["Gallery", "/gallery"], ["Contact", "/contact"], ["Log in", "/login"], ["Sign up", "/signup"]].map(([label, href]) => <Link key={href} href={href} onClick={() => setMenuOpen(false)}>{label}<ArrowUpRight aria-hidden="true" /></Link>)}</nav>}
       </header>
 
-      <section className="hero" id="top" aria-labelledby="hero-title">
+      <section
+        className="hero"
+        id="top"
+        aria-labelledby="hero-title"
+        onPointerMove={(event) => {
+          if (event.pointerType === "touch") return
+          const bounds = event.currentTarget.getBoundingClientRect()
+          const x = (event.clientX - bounds.left) / bounds.width - 0.5
+          const y = (event.clientY - bounds.top) / bounds.height - 0.5
+          event.currentTarget.style.setProperty("--hero-tilt-x", `${x * 7}deg`)
+          event.currentTarget.style.setProperty("--hero-tilt-y", `${y * -5}deg`)
+        }}
+        onPointerLeave={(event) => {
+          event.currentTarget.style.setProperty("--hero-tilt-x", "0deg")
+          event.currentTarget.style.setProperty("--hero-tilt-y", "0deg")
+        }}
+      >
         <div className="hero-reel" aria-hidden="true">
           {heroScenes.map((scene, index) => <Image key={scene.src} className="hero-scene" src={scene.src} alt={scene.alt} fill priority={index === 0} loading={index === 0 ? "eager" : "lazy"} sizes="100vw" />)}
         </div>
@@ -54,6 +70,7 @@ export function AarushreeHomepage() {
           <p className="hero-description">Thoughtful guidance. Considered spaces.<br className="desktop-break" /> A better way to find what comes next.</p>
           <div className="hero-actions"><a className="button-gold" href="#properties">Explore properties <ArrowUpRight aria-hidden="true" /></a><a className="button-text" href="#story">Discover our story <ArrowDown aria-hidden="true" /></a></div>
         </div>
+        <div className="hero-float-card" aria-hidden="true"><span>IMMERSIVE PROPERTY FILM</span><strong>Space, in<br />a new perspective.</strong><small>01 / 04 — VIRAR TO MUMBAI</small></div>
         <div className="hero-caption"><span>PROPERTY COLLECTION</span><span>HOMES · SHOPS · OFFICES · OPEN LAND</span><span>VIRAR · NALASOPARA · VASAI · MUMBAI</span></div>
         <div className="hero-vertical">A MORE PERSONAL PROPERTY JOURNEY</div>
       </section>
