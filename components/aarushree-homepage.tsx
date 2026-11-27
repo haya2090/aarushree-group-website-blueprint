@@ -60,8 +60,19 @@ export function AarushreeHomepage() {
           event.currentTarget.style.setProperty("--hero-tilt-y", "0deg")
         }}
       >
-        <div className="hero-reel" aria-hidden="true">
-          {heroScenes.map((scene, index) => <Image key={scene.src} className="hero-scene" src={scene.src} alt={scene.alt} fill priority={index === 0} loading={index === 0 ? "eager" : "lazy"} sizes="100vw" />)}
+        <div className="hero-mosaic" aria-hidden="true">
+          <figure className="hero-tile hero-tile-main">
+            <Image src={heroScenes[0].src} alt="" fill priority sizes="(max-width: 640px) 100vw, 56vw" />
+            <figcaption className="hero-tile-meta"><span>01 — RESIDENTIAL</span><strong>Aarushree</strong><small>Considered homes across Mumbai</small></figcaption>
+          </figure>
+          <figure className="hero-tile hero-tile-retail">
+            <Image src={heroScenes[1].src} alt="" fill loading="lazy" sizes="(max-width: 640px) 38vw, 20vw" />
+            <figcaption className="hero-tile-label"><span>02</span><strong>Retail · Mumbai</strong></figcaption>
+          </figure>
+          <figure className="hero-tile hero-tile-land">
+            <Image src={heroScenes[3].src} alt="" fill loading="lazy" sizes="(max-width: 640px) 38vw, 20vw" />
+            <figcaption className="hero-tile-label"><span>03</span><strong>Land · Virar</strong></figcaption>
+          </figure>
         </div>
         <div className="hero-shade" />
         <div className="hero-content">
@@ -70,7 +81,6 @@ export function AarushreeHomepage() {
           <p className="hero-description">Thoughtful guidance. Considered spaces.<br className="desktop-break" /> A better way to find what comes next.</p>
           <div className="hero-actions"><a className="button-gold" href="#properties">Explore properties <ArrowUpRight aria-hidden="true" /></a><a className="button-text" href="#story">Discover our story <ArrowDown aria-hidden="true" /></a></div>
         </div>
-        <div className="hero-float-card" aria-hidden="true"><span>IMMERSIVE PROPERTY FILM</span><strong>Space, in<br />a new perspective.</strong><small>01 / 04 — VIRAR TO MUMBAI</small></div>
         <div className="hero-caption"><span>PROPERTY COLLECTION</span><span>HOMES · SHOPS · OFFICES · OPEN LAND</span><span>VIRAR · NALASOPARA · VASAI · MUMBAI</span></div>
         <div className="hero-vertical">A MORE PERSONAL PROPERTY JOURNEY</div>
       </section>
