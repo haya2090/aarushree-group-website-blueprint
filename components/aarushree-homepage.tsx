@@ -1,10 +1,10 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import useSWR from "swr"
-import { ArrowDown, ArrowRight, ArrowUpRight, Building2, ChevronDown, Menu, MoveUpRight, ShieldCheck, Sparkles, X } from "lucide-react"
+import { ArrowDown, ArrowRight, ArrowUpRight, Building2, ChevronDown, Menu, MoveUpRight, Pause, Play, ShieldCheck, Sparkles, X } from "lucide-react"
 import { FeaturedListings } from "@/components/featured-listings"
 import { defaultBusinessSettings } from "@/lib/site-settings"
 import { ClientTestimonials, PropertyFaq, WhyAarushree } from "@/components/home-trust-sections"
@@ -16,16 +16,18 @@ const categories = [
   { number: "04", name: "Investment", detail: "Opportunities with perspective", icon: ShieldCheck, href: "/investment" },
 ]
 
-const heroScenes = [
-  { src: "/real-estate-hero.png", alt: "Residential homes at dusk" },
-  { src: "/real-estate-categories.webp", alt: "Retail and commercial spaces on a Mumbai street" },
-  { src: "/real-estate-guidance.webp", alt: "Home buyers viewing a property with an advisor" },
-  { src: "/real-estate-land.png", alt: "Open land plot near Virar" },
-]
-
 export function AarushreeHomepage() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [heroVideoPaused, setHeroVideoPaused] = useState(false)
+  const heroVideoRef = useRef<HTMLVideoElement>(null)
   const { data: settingsData } = useSWR("/api/settings", async (url: string) => fetch(url).then((response) => response.json()))
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      heroVideoRef.current?.pause()
+      setHeroVideoPaused(true)
+    }
+  }, [])
   const settings = settingsData?.settings ?? defaultBusinessSettings
 
   return (
@@ -43,38 +45,46 @@ export function AarushreeHomepage() {
         {menuOpen && <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">{[["Our approach", "/about"], ["Properties", "/properties"], ["Buy", "/buy"], ["Rent", "/rent"], ["Commercial", "/commercial"], ["Investment", "/investment"], ["Gallery", "/gallery"], ["Contact", "/contact"], ["Log in", "/login"], ["Sign up", "/signup"]].map(([label, href]) => <Link key={href} href={href} onClick={() => setMenuOpen(false)}>{label}<ArrowUpRight aria-hidden="true" /></Link>)}</nav>}
       </header>
 
-      <section
-        className="hero"
-        id="top"
-        aria-labelledby="hero-title"
-        onPointerMove={(event) => {
-          if (event.pointerType === "touch") return
-          const bounds = event.currentTarget.getBoundingClientRect()
-          const x = (event.clientX - bounds.left) / bounds.width - 0.5
-          const y = (event.clientY - bounds.top) / bounds.height - 0.5
-          event.currentTarget.style.setProperty("--hero-tilt-x", `${x * 7}deg`)
-          event.currentTarget.style.setProperty("--hero-tilt-y", `${y * -5}deg`)
-        }}
-        onPointerLeave={(event) => {
-          event.currentTarget.style.setProperty("--hero-tilt-x", "0deg")
-          event.currentTarget.style.setProperty("--hero-tilt-y", "0deg")
-        }}
-      >
-        <div className="hero-mosaic" aria-hidden="true">
-          <figure className="hero-tile hero-tile-main">
-            <Image src={heroScenes[0].src} alt="" fill priority sizes="(max-width: 640px) 100vw, 56vw" />
-            <figcaption className="hero-tile-meta"><span>01 — RESIDENTIAL</span><strong>Aarushree</strong><small>Considered homes across Mumbai</small></figcaption>
-          </figure>
-          <figure className="hero-tile hero-tile-retail">
-            <Image src={heroScenes[1].src} alt="" fill loading="lazy" sizes="(max-width: 640px) 38vw, 20vw" />
-            <figcaption className="hero-tile-label"><span>02</span><strong>Retail · Mumbai</strong></figcaption>
-          </figure>
-          <figure className="hero-tile hero-tile-land">
-            <Image src={heroScenes[3].src} alt="" fill loading="lazy" sizes="(max-width: 640px) 38vw, 20vw" />
-            <figcaption className="hero-tile-label"><span>03</span><strong>Land · Virar</strong></figcaption>
-          </figure>
-        </div>
+      <section className="hero" id="top" aria-labelledby="hero-title">
+        <video
+          ref={heroVideoRef}
+          className="hero-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/real-estate-hero.png"
+          aria-hidden="true"
+          tabIndex={-1}
+          onCanPlay={(event) => {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+              event.currentTarget.pause()
+              setHeroVideoPaused(true)
+            }
+          }}
+        >
+          <source src="https://cdn.coverr.co/videos/coverr-villa-with-a-swimming-pool-6618/1080p.mp4" type="video/mp4" />
+        </video>
         <div className="hero-shade" />
+        <button
+          className="hero-video-toggle"
+          type="button"
+          aria-label={heroVideoPaused ? "Play background video" : "Pause background video"}
+          aria-pressed={heroVideoPaused}
+          onClick={() => {
+            const video = heroVideoRef.current
+            if (!video) return
+            if (video.paused) {
+              void video.play().then(() => setHeroVideoPaused(false)).catch(() => setHeroVideoPaused(true))
+            } else {
+              video.pause()
+              setHeroVideoPaused(true)
+            }
+          }}
+        >
+          {heroVideoPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+        </button>
         <div className="hero-content">
           <p className="eyebrow"><span /> AARUSHREE GROUP <i>·</i> REAL ESTATE</p>
           <h1 id="hero-title">Find a place<br />to <em>call home.</em></h1>
