@@ -37,8 +37,14 @@ export function AarushreeHomepage() {
       </header>
 
       <section className="hero" id="top" aria-labelledby="hero-title">
-        <div className="hero-media">
-          <Image src="/real-estate-hero.png" alt="Residential architecture illuminated at dusk" fill priority sizes="(max-width: 700px) 100vw, 54vw" />
+        <div className="hero-media" aria-hidden="true">
+          <div className="hero-visual-grid" aria-hidden="true" />
+          <div className="hero-building hero-building-left" aria-hidden="true"><span /><span /><span /><span /><span /><span /></div>
+          <div className="hero-building hero-building-center" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /><span /></div>
+          <div className="hero-building hero-building-right" aria-hidden="true"><span /><span /><span /><span /><span /><span /></div>
+          <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
+          <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
+          <div className="hero-light-sweep" aria-hidden="true" />
           <div className="hero-media-caption"><span>OUR LOCAL MARKETS</span><strong>Virar · Nalasopara · Vasai</strong></div>
         </div>
         <div className="hero-shade" aria-hidden="true" />
