@@ -5,7 +5,7 @@ import { useState } from "react"
 import { ArrowUpRight, Menu, X } from "lucide-react"
 
 const navigation = [
-  ["Home", "/"], ["Properties", "/properties"], ["Buy", "/buy"], ["Rent", "/rent"],
+  ["Properties", "/properties"], ["Buy", "/buy"], ["Rent", "/rent"],
   ["Commercial", "/commercial"], ["Investment", "/investment"], ["About", "/about"], ["Gallery", "/gallery"], ["Contact", "/contact"],
 ]
 

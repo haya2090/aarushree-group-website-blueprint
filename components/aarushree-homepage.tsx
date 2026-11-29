@@ -28,27 +28,27 @@ export function AarushreeHomepage() {
           <span className="brand-mark">A</span>
           <span className="brand-copy"><strong>AARUSHREE</strong><small>G R O U P</small></span>
         </Link>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          <Link href="/about">Our approach</Link><Link href="/properties">Properties</Link><Link href="/buy">Buy</Link><Link href="/rent">Rent</Link><Link href="/commercial">Commercial</Link><Link href="/investment">Investment</Link><Link href="/gallery">Gallery</Link><Link href="/contact">Contact</Link>
+          <nav className="desktop-nav" aria-label="Main navigation">
+          <Link href="/about">About</Link><Link href="/properties">Properties</Link><Link href="/buy">Buy</Link><Link href="/rent">Rent</Link><Link href="/commercial">Commercial</Link><Link href="/investment">Investment</Link><Link href="/contact">Contact</Link>
         </nav>
         <div className="header-account-links"><Link className="header-login" href="/login">Log in</Link><Link className="header-cta" href="/signup">Sign up <ArrowUpRight aria-hidden="true" /></Link></div>
         <button className="mobile-menu" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)} type="button">{menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
-        {menuOpen && <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">{[["Our approach", "/about"], ["Properties", "/properties"], ["Buy", "/buy"], ["Rent", "/rent"], ["Commercial", "/commercial"], ["Investment", "/investment"], ["Gallery", "/gallery"], ["Contact", "/contact"], ["Log in", "/login"], ["Sign up", "/signup"]].map(([label, href]) => <Link key={href} href={href} onClick={() => setMenuOpen(false)}>{label}<ArrowUpRight aria-hidden="true" /></Link>)}</nav>}
+        {menuOpen && <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">{[["About Aarushree", "/about"], ["Properties", "/properties"], ["Buy", "/buy"], ["Rent", "/rent"], ["Commercial", "/commercial"], ["Investment", "/investment"], ["Gallery", "/gallery"], ["Contact", "/contact"], ["Log in", "/login"], ["Sign up", "/signup"]].map(([label, href]) => <Link key={href} href={href} onClick={() => setMenuOpen(false)}>{label}<ArrowUpRight aria-hidden="true" /></Link>)}</nav>}
       </header>
 
       <section className="hero" id="top" aria-labelledby="hero-title">
-        <video className="hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1}>
-          <source src="https://cdn.dribbble.com/userupload/42641810/file/original-0990d3044a6141488c665f7c8395b409.mp4" type="video/mp4" />
-        </video>
-        <div className="hero-shade" />
+        <div className="hero-media">
+          <Image src="/real-estate-hero.png" alt="Residential architecture illuminated at dusk" fill priority sizes="(max-width: 700px) 100vw, 54vw" />
+          <div className="hero-media-caption"><span>OUR LOCAL MARKETS</span><strong>Virar · Nalasopara · Vasai</strong></div>
+        </div>
+        <div className="hero-shade" aria-hidden="true" />
         <div className="hero-content">
           <p className="eyebrow"><span /> AARUSHREE GROUP <i>·</i> REAL ESTATE</p>
-          <h1 id="hero-title">Find a place<br />to <em>call home.</em></h1>
-          <p className="hero-description">Thoughtful guidance. Considered spaces.<br className="desktop-break" /> A better way to find what comes next.</p>
-          <div className="hero-actions"><a className="button-gold" href="#properties">Explore properties <ArrowUpRight aria-hidden="true" /></a><a className="button-text" href="#story">Discover our story <ArrowDown aria-hidden="true" /></a></div>
+          <h1 id="hero-title">Find a place<br />to call <em>yours.</em></h1>
+          <p className="hero-description">Property guidance rooted in Virar West, with homes, workplaces and opportunities across the Vasai–Virar belt and Mumbai.</p>
+          <div className="hero-actions"><Link className="button-gold" href="/properties">Explore properties <ArrowUpRight aria-hidden="true" /></Link><Link className="button-text" href="/contact">Speak to our team <ArrowUpRight aria-hidden="true" /></Link></div>
         </div>
-        <div className="hero-caption"><span>PROPERTY COLLECTION</span><span>HOMES · SHOPS · OFFICES · OPEN LAND</span><span>VIRAR · NALASOPARA · VASAI · MUMBAI</span></div>
-        <div className="hero-vertical">A MORE PERSONAL PROPERTY JOURNEY</div>
+        <div className="hero-caption"><span>VERIFIED PROPERTY LISTINGS</span><span>RESIDENTIAL · COMMERCIAL · INVESTMENT</span><span>VASAI–VIRAR · MUMBAI</span></div>
       </section>
 
       <section className="search-band" aria-label="Find a property">
