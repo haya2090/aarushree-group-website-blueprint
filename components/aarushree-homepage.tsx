@@ -1,10 +1,10 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import useSWR from "swr"
-import { ArrowDown, ArrowRight, ArrowUpRight, Building2, ChevronDown, Menu, MoveUpRight, Pause, Play, ShieldCheck, Sparkles, X } from "lucide-react"
+import { ArrowDown, ArrowRight, ArrowUpRight, Building2, ChevronDown, Menu, MoveUpRight, ShieldCheck, Sparkles, X } from "lucide-react"
 import { FeaturedListings } from "@/components/featured-listings"
 import { defaultBusinessSettings } from "@/lib/site-settings"
 import { ClientTestimonials, PropertyFaq, WhyAarushree } from "@/components/home-trust-sections"
@@ -18,16 +18,7 @@ const categories = [
 
 export function AarushreeHomepage() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [heroVideoPaused, setHeroVideoPaused] = useState(false)
-  const heroVideoRef = useRef<HTMLVideoElement>(null)
   const { data: settingsData } = useSWR("/api/settings", async (url: string) => fetch(url).then((response) => response.json()))
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      heroVideoRef.current?.pause()
-      setHeroVideoPaused(true)
-    }
-  }, [])
   const settings = settingsData?.settings ?? defaultBusinessSettings
 
   return (
@@ -46,45 +37,7 @@ export function AarushreeHomepage() {
       </header>
 
       <section className="hero" id="top" aria-labelledby="hero-title">
-        <video
-          ref={heroVideoRef}
-          className="hero-video"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="/real-estate-hero.png"
-          aria-hidden="true"
-          tabIndex={-1}
-          onCanPlay={(event) => {
-            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-              event.currentTarget.pause()
-              setHeroVideoPaused(true)
-            }
-          }}
-        >
-          <source src="https://cdn.coverr.co/videos/coverr-villa-with-a-swimming-pool-6618/1080p.mp4" type="video/mp4" />
-        </video>
         <div className="hero-shade" />
-        <button
-          className="hero-video-toggle"
-          type="button"
-          aria-label={heroVideoPaused ? "Play background video" : "Pause background video"}
-          aria-pressed={heroVideoPaused}
-          onClick={() => {
-            const video = heroVideoRef.current
-            if (!video) return
-            if (video.paused) {
-              void video.play().then(() => setHeroVideoPaused(false)).catch(() => setHeroVideoPaused(true))
-            } else {
-              video.pause()
-              setHeroVideoPaused(true)
-            }
-          }}
-        >
-          {heroVideoPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-        </button>
         <div className="hero-content">
           <p className="eyebrow"><span /> AARUSHREE GROUP <i>·</i> REAL ESTATE</p>
           <h1 id="hero-title">Find a place<br />to <em>call home.</em></h1>
