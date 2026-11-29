@@ -37,6 +37,9 @@ export function AarushreeHomepage() {
       </header>
 
       <section className="hero" id="top" aria-labelledby="hero-title">
+        <video className="hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1}>
+          <source src="https://cdn.dribbble.com/userupload/42641810/file/original-0990d3044a6141488c665f7c8395b409.mp4" type="video/mp4" />
+        </video>
         <div className="hero-shade" />
         <div className="hero-content">
           <p className="eyebrow"><span /> AARUSHREE GROUP <i>·</i> REAL ESTATE</p>
