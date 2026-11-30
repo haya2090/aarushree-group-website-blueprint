@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import useSWR from "swr"
@@ -18,8 +18,28 @@ const categories = [
 
 export function AarushreeHomepage() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const heroVideoRef = useRef<HTMLVideoElement>(null)
   const { data: settingsData } = useSWR("/api/settings", async (url: string) => fetch(url).then((response) => response.json()))
   const settings = settingsData?.settings ?? defaultBusinessSettings
+
+  useEffect(() => {
+    const video = heroVideoRef.current
+    if (!video) return
+
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const syncPlayback = () => {
+      if (motionPreference.matches) {
+        video.pause()
+        video.currentTime = 0
+      } else {
+        void video.play().catch(() => undefined)
+      }
+    }
+
+    syncPlayback()
+    motionPreference.addEventListener("change", syncPlayback)
+    return () => motionPreference.removeEventListener("change", syncPlayback)
+  }, [])
 
   return (
     <main className="site-shell">
@@ -37,15 +57,15 @@ export function AarushreeHomepage() {
       </header>
 
       <section className="hero" id="top" aria-labelledby="hero-title">
-        <div className="hero-media" aria-hidden="true">
-          <div className="hero-visual-grid" aria-hidden="true" />
-          <div className="hero-building hero-building-left" aria-hidden="true"><span /><span /><span /><span /><span /><span /></div>
-          <div className="hero-building hero-building-center" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /><span /></div>
-          <div className="hero-building hero-building-right" aria-hidden="true"><span /><span /><span /><span /><span /><span /></div>
-          <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
-          <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
-          <div className="hero-light-sweep" aria-hidden="true" />
-          <div className="hero-media-caption"><span>OUR LOCAL MARKETS</span><strong>Virar · Nalasopara · Vasai</strong></div>
+        <div className="hero-media">
+          <video ref={heroVideoRef} className="hero-video" poster="/mumbai-skyline-poster.jpg" autoPlay loop muted playsInline preload="metadata" aria-hidden="true">
+            <source src="/mumbai-skyline-loop.mp4" type="video/mp4" />
+          </video>
+          <div className="hero-media-caption">
+            <span>MUMBAI CITYSCAPE · REPRESENTATIVE FOOTAGE</span>
+            <strong>Closer to the places we call home.</strong>
+            <a href="https://www.pexels.com/video/aerial-view-of-mumbai-cityscape-and-skyline-36718865/" target="_blank" rel="noreferrer">Aerial footage by Rajkumarrr comics via Pexels</a>
+          </div>
         </div>
         <div className="hero-shade" aria-hidden="true" />
         <div className="hero-content">
