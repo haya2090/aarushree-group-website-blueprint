@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { RecaptchaVerifier, signInWithPhoneNumber, type ConfirmationResult } from "firebase/auth"
 import Link from "next/link"
 import { ArrowLeft, ArrowUpRight, ShieldCheck } from "lucide-react"
+import { SiteHeader } from "@/components/site-chrome"
 import { firebaseClientConfigured, getFirebaseAuth } from "@/lib/firebase-client"
 
 type PhoneAuthFormProps = { mode: "login" | "signup" }
@@ -103,7 +104,9 @@ export function PhoneAuthForm({ mode }: PhoneAuthFormProps) {
     }
   }
 
-  return <main className="auth-page">
+  return <>
+    <SiteHeader overlay />
+    <main className="auth-page">
     <Link className="auth-back" href="/"><ArrowLeft aria-hidden="true" /> Back to Aarushree Group</Link>
     <section className="auth-card" aria-labelledby="auth-heading">
       <div className="auth-emblem"><ShieldCheck aria-hidden="true" /></div>
@@ -127,5 +130,6 @@ export function PhoneAuthForm({ mode }: PhoneAuthFormProps) {
       <p className="auth-switch">{mode === "signup" ? <>Already have an account? <Link href="/login">Log in</Link></> : <>New to Aarushree? <Link href="/signup">Create an account</Link></>}</p>
       <p className="auth-terms">By continuing, you agree to our <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>.</p>
     </section>
-  </main>
+    </main>
+  </>
 }

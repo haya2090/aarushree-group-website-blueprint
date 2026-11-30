@@ -3,19 +3,11 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: "Aarushree Group | Real Estate, Thoughtfully Considered",
-  description: "Find verified property listings to buy, rent or invest across Virar, Nalasopara, Vasai and Mumbai with Aarushree Group. Search homes, commercial property and schedule visits.",
+  title: "Aarushree Group | Homes, Commercial & Investment Property",
+  description: "Explore residential homes, luxury properties, commercial spaces and real estate investment across Virar, Nalasopara, Vasai and Mumbai with Aarushree Group.",
   generator: 'v0.app',
   icons: {
     icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
       {
         url: '/icon.svg',
         type: 'image/svg+xml',
@@ -26,8 +18,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light',
-  themeColor: '#f7f6f2',
+  colorScheme: 'dark',
+  themeColor: '#090b0d',
   initialScale: 1,
 }
 

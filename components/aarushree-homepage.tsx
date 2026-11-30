@@ -1,23 +1,30 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, type CSSProperties } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import useSWR from "swr"
-import { ArrowDown, ArrowRight, ArrowUpRight, Building2, ChevronDown, Menu, MoveUpRight, ShieldCheck, Sparkles, X } from "lucide-react"
+import { ArrowRight, ArrowUpRight, Building2, ChevronDown, MapPin, MoveUpRight, ShieldCheck, Sparkles } from "lucide-react"
 import { FeaturedListings } from "@/components/featured-listings"
+import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { defaultBusinessSettings } from "@/lib/site-settings"
 import { ClientTestimonials, PropertyFaq, WhyAarushree } from "@/components/home-trust-sections"
 
 const categories = [
-  { number: "01", name: "Residential", detail: "Homes made for living", icon: Building2, href: "/properties" },
-  { number: "02", name: "Luxury", detail: "Considered, exceptional spaces", icon: Sparkles, href: "/buy" },
-  { number: "03", name: "Commercial", detail: "Spaces for what comes next", icon: MoveUpRight, href: "/commercial" },
-  { number: "04", name: "Investment", detail: "Opportunities with perspective", icon: ShieldCheck, href: "/investment" },
+  { number: "01", name: "Residential", detail: "Homes made for living", icon: Building2, href: "/properties", image: "/residential-night.png" },
+  { number: "02", name: "Luxury", detail: "Considered, exceptional spaces", icon: Sparkles, href: "/buy", image: "/luxury-home-night.png" },
+  { number: "03", name: "Commercial", detail: "Spaces for what comes next", icon: MoveUpRight, href: "/commercial", image: "/commercial-district-night.png" },
+  { number: "04", name: "Investment", detail: "Opportunities with perspective", icon: ShieldCheck, href: "/investment", image: "/western-suburbs-night.png" },
+]
+
+const locations = [
+  { name: "Virar", detail: "A local view, close to home", image: "/residential-night.png", href: "/properties?location=virar" },
+  { name: "Nalasopara", detail: "Room to find your next move", image: "/real-estate-hero.png", href: "/properties?location=nalasopara" },
+  { name: "Vasai", detail: "A growing place to belong", image: "/real-estate-land.png", href: "/properties?location=vasai" },
+  { name: "Mumbai", detail: "Opportunity across the city", image: "/western-suburbs-night.png", href: "/properties?location=mumbai" },
 ]
 
 export function AarushreeHomepage() {
-  const [menuOpen, setMenuOpen] = useState(false)
   const heroVideoRef = useRef<HTMLVideoElement>(null)
   const { data: settingsData } = useSWR("/api/settings", async (url: string) => fetch(url).then((response) => response.json()))
   const settings = settingsData?.settings ?? defaultBusinessSettings
@@ -43,18 +50,7 @@ export function AarushreeHomepage() {
 
   return (
     <main className="site-shell">
-      <header className="site-header">
-        <Link className="brand" href="#top" aria-label="Aarushree Group home">
-          <span className="brand-mark">A</span>
-          <span className="brand-copy"><strong>AARUSHREE</strong><small>G R O U P</small></span>
-        </Link>
-          <nav className="desktop-nav" aria-label="Main navigation">
-          <Link href="/about">About</Link><Link href="/properties">Properties</Link><Link href="/buy">Buy</Link><Link href="/rent">Rent</Link><Link href="/commercial">Commercial</Link><Link href="/investment">Investment</Link><Link href="/contact">Contact</Link>
-        </nav>
-        <div className="header-account-links"><Link className="header-login" href="/login">Log in</Link><Link className="header-cta" href="/signup">Sign up <ArrowUpRight aria-hidden="true" /></Link></div>
-        <button className="mobile-menu" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)} type="button">{menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
-        {menuOpen && <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">{[["About Aarushree", "/about"], ["Properties", "/properties"], ["Buy", "/buy"], ["Rent", "/rent"], ["Commercial", "/commercial"], ["Investment", "/investment"], ["Gallery", "/gallery"], ["Contact", "/contact"], ["Log in", "/login"], ["Sign up", "/signup"]].map(([label, href]) => <Link key={href} href={href} onClick={() => setMenuOpen(false)}>{label}<ArrowUpRight aria-hidden="true" /></Link>)}</nav>}
-      </header>
+      <SiteHeader overlay />
 
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="hero-media">
@@ -116,7 +112,12 @@ export function AarushreeHomepage() {
 
       <section className="categories section-pad" id="categories">
         <div className="section-heading categories-heading"><div><span className="section-kicker">03 — FIND YOUR DIRECTION</span><h2>Space for every<br /><em>possibility.</em></h2></div><p>From a first home to a future-facing investment, explore the way you want to live, work and grow.</p></div>
-        <div className="category-grid">{categories.map(({ number, name, detail, icon: Icon, href }) => <Link href={href} className="category-card" key={name}><div className="category-top"><span>{number}</span><Icon aria-hidden="true" /></div><div><h3>{name}</h3><p>{detail}</p></div><ArrowUpRight className="category-arrow" aria-hidden="true" /></Link>)}</div>
+        <div className="category-grid">{categories.map(({ number, name, detail, icon: Icon, href, image }) => <Link href={href} className="category-card" key={name} style={{ "--category-image": `url(${image})` } as CSSProperties}><div className="category-top"><span>{number}</span><Icon aria-hidden="true" /></div><div><h3>{name}</h3><p>{detail}</p></div><ArrowUpRight className="category-arrow" aria-hidden="true" /></Link>)}</div>
+      </section>
+
+      <section className="locations section-pad" id="locations" aria-labelledby="locations-title">
+        <div className="section-heading locations-heading"><div><span className="section-kicker">04 — WHERE WE WORK</span><h2 id="locations-title">A local view.<br /><em>More possibility.</em></h2></div><p>Rooted in Virar West and connected across the wider western suburbs. Find the neighbourhood that feels right to you.</p></div>
+        <div className="location-grid">{locations.map((location, index) => <Link className="location-card" href={location.href} key={location.name} style={{ "--location-image": `url(${location.image})` } as CSSProperties}><span className="location-index">0{index + 1} / 04</span><div><span className="location-pin"><MapPin aria-hidden="true" /> WESTERN SUBURBS</span><h3>{location.name}</h3><p>{location.detail}</p><span className="location-explore">Explore properties <ArrowUpRight aria-hidden="true" /></span></div></Link>)}</div>
       </section>
 
       <WhyAarushree />
@@ -124,7 +125,7 @@ export function AarushreeHomepage() {
       <PropertyFaq />
 
       <section className="brokerage section-pad" id="brokerage" aria-labelledby="brokerage-title">
-        <div className="section-heading brokerage-heading"><div><span className="section-kicker">04 — CLEAR, UPFRONT FEES</span><h2 id="brokerage-title">Straightforward<br /><em>by design.</em></h2></div><p>Our brokerage structure, transcribed from the Aarushree Realty &amp; Interiors fee notice.</p></div>
+        <div className="section-heading brokerage-heading"><div><span className="section-kicker">05 — CLEAR, UPFRONT FEES</span><h2 id="brokerage-title">Straightforward<br /><em>by design.</em></h2></div><p>Our brokerage structure, transcribed from the Aarushree Realty &amp; Interiors fee notice.</p></div>
         <div className="brokerage-layout">
           <div className="fee-groups">
             <section className="fee-group"><h3>Property sale / purchase</h3><p>Flats, shops and land</p><strong>2% <small>fixed · non-negotiable</small></strong></section>
@@ -135,9 +136,9 @@ export function AarushreeHomepage() {
         </div>
       </section>
 
-      <section className="contact section-pad" id="contact"><div className="contact-top"><span className="section-kicker">05 — THE NEXT STEP</span><span className="contact-index">AARUSHREE GROUP · EST. WITH INTENTION</span></div><div className="contact-main"><h2>Let&apos;s find<br />your <em>next place.</em></h2><div className="contact-action"><p>Tell us a little about what you&apos;re looking for. We&apos;ll take it from there.</p><Link className="button-gold" href="/properties">Explore the collection <ArrowUpRight aria-hidden="true" /></Link><Link className="button-text" href="/contact">Contact our team <ArrowUpRight aria-hidden="true" /></Link><span className="contact-note">For property enquiries and personal guidance</span></div></div></section>
+      <section className="contact section-pad" id="contact"><div className="contact-top"><span className="section-kicker">06 — THE NEXT STEP</span><span className="contact-index">AARUSHREE GROUP · EST. WITH INTENTION</span></div><div className="contact-main"><h2>Let&apos;s find<br />your <em>next place.</em></h2><div className="contact-action"><p>Tell us a little about what you&apos;re looking for. We&apos;ll take it from there.</p><Link className="button-gold" href="/properties">Explore the collection <ArrowUpRight aria-hidden="true" /></Link><Link className="button-text" href="/contact">Contact our team <ArrowUpRight aria-hidden="true" /></Link><span className="contact-note">For property enquiries and personal guidance</span></div></div></section>
 
-      <footer className="site-footer"><Link className="brand footer-brand" href="#top"><span className="brand-mark">A</span><span className="brand-copy"><strong>AARUSHREE</strong><small>G R O U P</small></span></Link><p>Real estate, thoughtfully considered.</p><div className="footer-links"><Link href="/about">Our approach</Link><Link href="/properties">Properties</Link><Link href="/buy">Buy</Link><Link href="/rent">Rent</Link><Link href="/commercial">Commercial</Link><Link href="/investment">Investment</Link><Link href="/gallery">Gallery</Link><Link href="/contact">Contact</Link><Link href="/login">Log in</Link><Link href="/signup">Sign up</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div><span className="copyright">© {new Date().getFullYear()} Aarushree Group</span></footer>
+      <SiteFooter />
     </main>
   )
 }
