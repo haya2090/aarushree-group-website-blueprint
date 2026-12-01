@@ -8,6 +8,7 @@ import { ArrowRight, ArrowUpRight, Building2, ChevronDown, MapPin, MoveUpRight, 
 import { FeaturedListings } from "@/components/featured-listings"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { defaultBusinessSettings } from "@/lib/site-settings"
+import { virarNeighbourhoodFilters } from "@/lib/property-location-filters"
 import { ClientTestimonials, PropertyFaq, WhyAarushree } from "@/components/home-trust-sections"
 
 const categories = [
@@ -77,7 +78,7 @@ export function AarushreeHomepage() {
         <div className="search-intro"><span className="section-kicker">VIRAR · NALASOPARA · VASAI · MUMBAI</span><p>Begin your search</p></div>
         <form className="search-fields" action="/properties" method="get">
           <label>Looking to <select name="purpose" aria-label="Looking to"><option value="">Any purpose</option><option value="buy">Buy</option><option value="rent">Rent</option><option value="commercial">Commercial</option><option value="investment">Investment</option></select><ChevronDown aria-hidden="true" /></label>
-          <label>Where <select name="location" aria-label="Preferred location" defaultValue="virar"><option value="">All locations</option><option value="virar">Virar</option><option value="nalasopara">Nalasopara</option><option value="vasai">Vasai</option><option value="mumbai">Mumbai</option></select><ChevronDown aria-hidden="true" /></label>
+          <label>Where <select name="location" aria-label="Preferred location" defaultValue="virar"><option value="">All locations</option><optgroup label="Virar & neighbourhoods"><option value="virar">All Virar</option>{virarNeighbourhoodFilters.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}</optgroup><optgroup label="Other areas"><option value="nalasopara">Nalasopara</option><option value="vasai">Vasai</option><option value="mumbai">Mumbai</option></optgroup></select><ChevronDown aria-hidden="true" /></label>
           <label>Property type <select name="category" aria-label="Property type"><option value="">All properties</option><option value="apartment">Apartment</option><option value="house">House</option><option value="villa">Villa</option><option value="office">Office</option><option value="shop">Shop</option></select><ChevronDown aria-hidden="true" /></label>
           <button className="search-button" type="submit" aria-label="Search properties"><ArrowRight aria-hidden="true" /></button>
         </form>

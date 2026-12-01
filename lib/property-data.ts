@@ -3,6 +3,7 @@ import "server-only"
 import type { QueryDocumentSnapshot } from "firebase-admin/firestore"
 import { getFirebaseAdmin } from "@/lib/firebase-admin"
 import type { PropertyInput } from "@/lib/property-schema"
+import { normalizeLocationFilter } from "@/lib/property-location-filters"
 
 export type PropertyRecord = PropertyInput & {
   id: string
@@ -55,7 +56,7 @@ export async function getProperties({ includeUnavailable = false, limit = 500 }:
 
 export function filterProperties(items: PropertyRecord[], params: URLSearchParams) {
   const purpose = params.get("purpose")?.toLowerCase()
-  const location = params.get("location")?.trim().toLowerCase()
+  const location = normalizeLocationFilter(params.get("location") ?? "")
   const category = params.get("category")?.toLowerCase()
   const search = params.get("q")?.trim().toLowerCase()
   const minPrice = Number(params.get("minPrice") || 0)
@@ -64,7 +65,7 @@ export function filterProperties(items: PropertyRecord[], params: URLSearchParam
   const featuredOnly = params.get("featured") === "true"
 
   return items.filter((property) => {
-    const locationText = `${property.city} ${property.locality}`.toLowerCase()
+    const locationText = normalizeLocationFilter(`${property.city} ${property.locality}`)
     const searchable = `${property.title} ${locationText} ${property.address} ${property.category} ${property.description}`.toLowerCase()
     if (purpose && property.purpose !== purpose) return false
     if (location && !locationText.includes(location)) return false
@@ -79,11 +80,16 @@ export function filterProperties(items: PropertyRecord[], params: URLSearchParam
 }
 
 export function paginateProperties(items: PropertyRecord[], params: URLSearchParams) {
-  const sort = params.get("sort")
+  const sort = params.get("sort") || "virar-first"
   const sorted = [...items]
   if (sort === "price-asc") sorted.sort((a, b) => a.priceInr - b.priceInr)
   else if (sort === "price-desc") sorted.sort((a, b) => b.priceInr - a.priceInr)
-  else sorted.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  else if (sort === "newest") sorted.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  else sorted.sort((a, b) => {
+    const aIsVirar = normalizeLocationFilter(`${a.city} ${a.locality}`).includes("virar")
+    const bIsVirar = normalizeLocationFilter(`${b.city} ${b.locality}`).includes("virar")
+    return Number(!aIsVirar) - Number(!bIsVirar) || b.createdAt.localeCompare(a.createdAt)
+  })
 
   const page = Math.max(1, Number(params.get("page") || 1))
   const pageSize = Math.min(24, Math.max(1, Number(params.get("pageSize") || 12)))
