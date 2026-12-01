@@ -11,7 +11,7 @@ const fetcher = async (url: string) => { const response = await fetch(url); cons
 
 export function PropertyExplorer({ title = "Explore properties", initial = {} }: { title?: string; initial?: SearchValues }) {
   const [purpose, setPurpose] = useState(initial.purpose ?? "")
-  const [location, setLocation] = useState(initial.location ?? "")
+  const [location, setLocation] = useState(initial.location ?? "virar")
   const [search, setSearch] = useState(initial.q ?? "")
   const [category, setCategory] = useState(initial.category ?? "")
   const [minPrice, setMinPrice] = useState("")
