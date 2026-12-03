@@ -1460,6 +1460,25 @@ body { font-family: 'DM Sans', sans-serif; }
 .story-image img { filter:grayscale(.62) brightness(.62) contrast(1.06) saturate(.35); }
 .locations-page-image img { filter:grayscale(.38) brightness(.64) saturate(.52); }
 .locations-page-card:hover .locations-page-image img { filter:grayscale(.25) brightness(.78) saturate(.65); }
+
+/* Lighter homepage sections below the hero: warm charcoal surfaces so photography and cards stay readable. */
+.site-shell > section:not(.hero):not(.search-band):not(.contact) { background-color:#1f1d18; }
+.site-shell > section:not(.hero):not(.search-band):not(.contact)::before { filter:blur(6px) brightness(.5) saturate(.6); opacity:.7; }
+.site-shell > section:not(.hero):not(.search-band):not(.contact) .office-copy,
+.site-shell > section:not(.hero):not(.search-band):not(.contact) .listing-empty,
+.site-shell > section:not(.hero):not(.search-band):not(.contact) .review-empty { background:rgba(38,35,29,.84); }
+.site-shell > section:not(.hero):not(.search-band):not(.contact) .category-card,
+.site-shell > section:not(.hero):not(.search-band):not(.contact) .location-card { background:rgba(38,35,29,.72); background-image:none; }
+.site-shell > section:not(.hero):not(.search-band):not(.contact) .category-card::before { filter:blur(4px) brightness(.72) saturate(.6); }
+.site-shell > section:not(.hero):not(.search-band):not(.contact) .category-card:hover { background:rgba(50,46,38,.84); }
+.site-shell > section:not(.hero):not(.search-band):not(.contact) .location-card::before { filter:blur(3px) brightness(.7) saturate(.6); }
+.site-shell > section:not(.hero):not(.search-band):not(.contact) .location-card::after { background:linear-gradient(180deg,rgba(31,29,24,.12),rgba(31,29,24,.82)); }
+.site-shell > section:not(.hero):not(.search-band):not(.contact) .trust-card,
+.site-shell > section:not(.hero):not(.search-band):not(.contact) .testimonial-card,
+.site-shell > section:not(.hero):not(.search-band):not(.contact) .fee-group { background:rgba(38,35,29,.78); background-image:none; }
+.site-shell > section:not(.hero):not(.search-band):not(.contact) .story-image img { filter:brightness(.88) saturate(.7); }
+.site-shell > section:not(.hero):not(.search-band):not(.contact) .service-area-map,
+.site-shell > section:not(.hero):not(.search-band):not(.contact) .image-note { background:rgba(38,35,29,.86); }
 @media (min-width:901px) { .portal-nav,.portal-actions { display:flex; } .portal-menu-button { display:none; } }
 @media (max-width:900px) { .portal-nav,.portal-actions { display:none; } .portal-menu-button { display:grid; place-items:center; } .hero { padding-inline:8%; } }
 @media (min-width:641px) and (max-height:650px) { .hero { padding-top:105px; padding-bottom:92px; } .hero h1 { margin:16px 0 12px; font-size:clamp(58px,7.2vw,76px); } .hero-description { margin-bottom:20px; font-size:12px; line-height:1.6; } .hero-media-caption { right:5%; bottom:78px; width:190px; } .hero-caption { bottom:19px; } }
