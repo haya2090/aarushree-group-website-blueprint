@@ -1265,7 +1265,7 @@ h2 em { color: var(--primary); font-weight: 400; }
 .search-band::before { background-image:url('/real-estate-search.webp'); }
 .office::before { background-image:url('/western-suburbs-night.png'); }
 .listings::before { background-image:url('/real-estate-listings.webp'); }
-.categories::before { background-image:url('/real-estate-categories.webp'); }
+.site-shell > section.categories::before { background-image:url('/real-estate-categories.webp'); filter:brightness(.66) saturate(.95); opacity:1; }
 .locations::before { background-image:url('/western-suburbs-night.png'); }
 .trust-section::before { background-image:url('/real-estate-guidance.webp'); }
 .testimonials::before { background-image:url('/real-estate-testimonials.webp'); }
@@ -1427,7 +1427,7 @@ h2 em { color: var(--primary); font-weight: 400; }
 
 /* Lighter homepage sections below the hero: warm charcoal surfaces so photography and cards stay readable. */
 .site-shell > section:not(.hero):not(.search-band):not(.contact) { background-color:#1f1d18; }
-.site-shell > section:not(.hero):not(.search-band):not(.contact)::before { filter:blur(6px) brightness(.5) saturate(.6); opacity:.7; }
+.site-shell > section:not(.hero):not(.search-band):not(.contact):not(.categories)::before { filter:blur(6px) brightness(.5) saturate(.6); opacity:.7; }
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .office-copy,
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .listing-empty,
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .review-empty { background:rgba(38,35,29,.84); }
