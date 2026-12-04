@@ -3,21 +3,11 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: "Aarushree Group | Real Estate, Thoughtfully Considered",
-  description: "Discover thoughtfully selected residential, luxury, commercial and investment properties with Aarushree Group. A more personal property journey across Mumbai, Thane and Navi Mumbai.",
-  title: 'v0 App',
-  description: 'Created with v0',
+  title: "Aarushree Group | Homes, Commercial & Investment Property",
+  description: "Explore residential homes, luxury properties, commercial spaces and real estate investment across Virar, Nalasopara, Vasai and Mumbai with Aarushree Group.",
   generator: 'v0.app',
   icons: {
     icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
       {
         url: '/icon.svg',
         type: 'image/svg+xml',
@@ -28,11 +18,9 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
+  colorScheme: 'dark',
+  themeColor: '#090b0d',
+  initialScale: 1,
 }
 
 export default function RootLayout({
