@@ -112,11 +112,16 @@ export function filterProperties(items: PropertyRecord[], params: URLSearchParam
 }
 
 export function paginateProperties(items: PropertyRecord[], params: URLSearchParams) {
-  const sort = params.get("sort") || "newest"
+  const sort = params.get("sort") || "virar-first"
   const sorted = [...items]
   if (sort === "price-asc") sorted.sort((a, b) => a.priceInr - b.priceInr)
   else if (sort === "price-desc") sorted.sort((a, b) => b.priceInr - a.priceInr)
   else if (sort === "newest") sorted.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  else sorted.sort((a, b) => {
+    const aIsVirar = normalizeLocationFilter(`${a.city} ${a.locality}`).includes("virar")
+    const bIsVirar = normalizeLocationFilter(`${b.city} ${b.locality}`).includes("virar")
+    return Number(!aIsVirar) - Number(!bIsVirar) || b.createdAt.localeCompare(a.createdAt)
+  })
 
   const page = Math.max(1, Number(params.get("page") || 1))
   const pageSize = Math.min(24, Math.max(1, Number(params.get("pageSize") || 12)))
