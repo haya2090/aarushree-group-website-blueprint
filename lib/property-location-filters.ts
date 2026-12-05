@@ -1,15 +1,30 @@
-export const virarNeighbourhoodFilters = [
-  { value: "virar-west", label: "Virar West" },
-  { value: "virar-east", label: "Virar East" },
-  { value: "global-city", label: "Global City" },
-  { value: "bolinj", label: "Bolinj" },
-  { value: "agashi", label: "Agashi" },
-  { value: "arnala", label: "Arnala" },
-  { value: "manvelpada", label: "Manvelpada" },
-  { value: "y-k-nagar", label: "Y.K. Nagar" },
-  { value: "chandansar", label: "Chandansar" },
-  { value: "phoolpada", label: "Phoolpada" },
-  { value: "gokul-township", label: "Gokul Township" },
+export const locationFilterGroups = [
+  {
+    value: "pune",
+    label: "Pune",
+    areas: [
+      { value: "kothrud", label: "Kothrud" },
+      { value: "wakad", label: "Wakad" },
+      { value: "hadapsar", label: "Hadapsar" },
+      { value: "viman-nagar", label: "Viman Nagar" },
+      { value: "baner", label: "Baner" },
+      { value: "hinjewadi", label: "Hinjewadi" },
+      { value: "kharadi", label: "Kharadi" },
+    ],
+  },
+  {
+    value: "nashik",
+    label: "Nashik",
+    areas: [
+      { value: "satpur", label: "Satpur" },
+      { value: "indira-nagar", label: "Indira Nagar" },
+      { value: "ambad", label: "Ambad" },
+      { value: "dwarka", label: "Dwarka" },
+      { value: "cidco", label: "Cidco" },
+      { value: "panchavati", label: "Panchavati" },
+      { value: "gangapur-road", label: "Gangapur Road" },
+    ],
+  },
 ] as const
 
 export function normalizeLocationFilter(value: string) {

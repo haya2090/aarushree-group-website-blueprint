@@ -21,7 +21,7 @@ type DemoProperty = {
 
 const purposeByCategory = { sale: "buy", rent: "rent", investment: "investment" } as const
 
-const demoListings: Listing[] = (demoProperties.properties as DemoProperty[]).map((property) => ({
+export const demoListings: Listing[] = (demoProperties.properties as DemoProperty[]).map((property) => ({
   id: property.id,
   propertyCode: property.id,
   title: property.title,

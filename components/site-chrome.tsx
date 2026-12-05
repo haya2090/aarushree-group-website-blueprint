@@ -14,7 +14,7 @@ const exploreLinks = [
 ]
 
 const locationLinks = [
-  ["Virar", "/properties?location=virar"],
+  ["Kothrud", "/properties?location=kothrud"],
   ["Nalasopara", "/properties?location=nalasopara"],
   ["Vasai", "/properties?location=vasai"],
   ["Mumbai", "/properties?location=mumbai"],
