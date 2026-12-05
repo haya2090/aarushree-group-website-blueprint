@@ -1,28 +1,34 @@
 export const locationFilterGroups = [
   {
-    value: "pune",
-    label: "Pune",
+    value: "virar",
+    label: "Virar",
     areas: [
-      { value: "kothrud", label: "Kothrud" },
-      { value: "wakad", label: "Wakad" },
-      { value: "hadapsar", label: "Hadapsar" },
-      { value: "viman-nagar", label: "Viman Nagar" },
-      { value: "baner", label: "Baner" },
-      { value: "hinjewadi", label: "Hinjewadi" },
-      { value: "kharadi", label: "Kharadi" },
+      { value: "virar-west", label: "Virar West" },
+      { value: "virar-east", label: "Virar East" },
     ],
   },
   {
-    value: "nashik",
-    label: "Nashik",
+    value: "nalasopara",
+    label: "Nalasopara",
     areas: [
-      { value: "satpur", label: "Satpur" },
-      { value: "indira-nagar", label: "Indira Nagar" },
-      { value: "ambad", label: "Ambad" },
-      { value: "dwarka", label: "Dwarka" },
-      { value: "cidco", label: "Cidco" },
-      { value: "panchavati", label: "Panchavati" },
-      { value: "gangapur-road", label: "Gangapur Road" },
+      { value: "nalasopara-east", label: "Nalasopara East" },
+      { value: "nalasopara-west", label: "Nalasopara West" },
+    ],
+  },
+  {
+    value: "vasai",
+    label: "Vasai",
+    areas: [
+      { value: "vasai-east", label: "Vasai East" },
+      { value: "vasai-west", label: "Vasai West" },
+    ],
+  },
+  {
+    value: "naigaon",
+    label: "Naigaon",
+    areas: [
+      { value: "naigaon-east", label: "Naigaon East" },
+      { value: "naigaon-west", label: "Naigaon West" },
     ],
   },
 ] as const

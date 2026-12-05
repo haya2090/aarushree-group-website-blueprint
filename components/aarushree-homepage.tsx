@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, type CSSProperties } from "react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import useSWR from "swr"
@@ -19,14 +19,16 @@ const categories = [
 ]
 
 const locations = [
-  { name: "Kothrud", detail: "A local view, close to home", image: "/residential-night.png", href: "/properties?location=kothrud" },
+  { name: "Virar", detail: "Our home ground, close to home", image: "/residential-night.png", href: "/properties?location=virar" },
   { name: "Nalasopara", detail: "Room to find your next move", image: "/real-estate-hero.png", href: "/properties?location=nalasopara" },
   { name: "Vasai", detail: "A growing place to belong", image: "/real-estate-land.png", href: "/properties?location=vasai" },
-  { name: "Mumbai", detail: "Opportunity across the city", image: "/western-suburbs-night.png", href: "/properties?location=mumbai" },
+  { name: "Naigaon", detail: "Quiet streets and everyday comfort", image: "/western-suburbs-night.png", href: "/properties?location=naigaon" },
 ]
 
 export function AarushreeHomepage() {
   const heroVideoRef = useRef<HTMLVideoElement>(null)
+  const [showAllLocations, setShowAllLocations] = useState(false)
+  const visibleLocations = showAllLocations ? locations : locations.slice(0, 2)
   const { data: settingsData } = useSWR("/api/settings", async (url: string) => fetch(url).then((response) => response.json()))
   const settings = settingsData?.settings ?? defaultBusinessSettings
 
@@ -118,7 +120,8 @@ export function AarushreeHomepage() {
 
       <section className="locations section-pad" id="locations" aria-labelledby="locations-title">
         <div className="section-heading locations-heading"><div><span className="section-kicker">04 — WHERE WE WORK</span><h2 id="locations-title">A local view.<br /><em>More possibility.</em></h2></div><p>Rooted in Virar West and connected across the wider western suburbs. Find the neighbourhood that feels right to you.</p></div>
-        <div className="location-grid">{locations.map((location, index) => <Link className="location-card" href={location.href} key={location.name} style={{ "--location-image": `url(${location.image})` } as CSSProperties}><span className="location-index">0{index + 1} / 04</span><div><span className="location-pin"><MapPin aria-hidden="true" /> WESTERN SUBURBS</span><h3>{location.name}</h3><p>{location.detail}</p><span className="location-explore">Explore properties <ArrowUpRight aria-hidden="true" /></span></div></Link>)}</div>
+        <div className="location-grid" id="location-grid">{visibleLocations.map((location, index) => <Link className="location-card" href={location.href} key={location.name} style={{ "--location-image": `url(${location.image})` } as CSSProperties}><span className="location-index">0{index + 1} / 04</span><div><span className="location-pin"><MapPin aria-hidden="true" /> WESTERN SUBURBS</span><h3>{location.name}</h3><p>{location.detail}</p><span className="location-explore">Explore properties <ArrowUpRight aria-hidden="true" /></span></div></Link>)}</div>
+        <button type="button" className="button-text location-toggle" aria-expanded={showAllLocations} aria-controls="location-grid" onClick={() => setShowAllLocations((open) => !open)}>{showAllLocations ? "Show fewer locations" : "More locations"} <ChevronDown aria-hidden="true" /></button>
         <div className="service-area-map">
           <div className="service-area-map-heading"><div><span className="section-kicker">OUR VIRAR FOOTPRINT</span><h3>Across <em>all of Virar.</em></h3><p>Explore Virar West, Virar East, and the neighbourhoods in between.</p></div><a href="https://www.google.com/maps/search/?api=1&query=19.4559%2C72.8117" target="_blank" rel="noreferrer">Open map <ArrowUpRight aria-hidden="true" /></a></div>
           <iframe title="Map focused on Virar, including Virar West and Virar East" src="https://maps.google.com/maps?q=19.4559%2C72.8117&t=&z=13&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />

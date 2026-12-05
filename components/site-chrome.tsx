@@ -14,10 +14,10 @@ const exploreLinks = [
 ]
 
 const locationLinks = [
-  ["Kothrud", "/properties?location=kothrud"],
+  ["Virar", "/properties?location=virar"],
   ["Nalasopara", "/properties?location=nalasopara"],
   ["Vasai", "/properties?location=vasai"],
-  ["Mumbai", "/properties?location=mumbai"],
+  ["Naigaon", "/properties?location=naigaon"],
 ]
 
 const editorialLinks = [["Our story", "/about"], ["Property gallery", "/gallery"], ["Contact", "/contact"]]
