@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, type CSSProperties } from "react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import useSWR from "swr"
@@ -8,7 +8,7 @@ import { ArrowRight, ArrowUpRight, Building2, ChevronDown, MapPin, MoveUpRight, 
 import { FeaturedListings } from "@/components/featured-listings"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { defaultBusinessSettings } from "@/lib/site-settings"
-import { virarNeighbourhoodFilters } from "@/lib/property-location-filters"
+import { locationFilterGroups } from "@/lib/property-location-filters"
 import { ClientTestimonials, PropertyFaq, WhyAarushree } from "@/components/home-trust-sections"
 
 const categories = [
@@ -19,14 +19,16 @@ const categories = [
 ]
 
 const locations = [
-  { name: "Virar", detail: "A local view, close to home", image: "/residential-night.png", href: "/properties?location=virar" },
+  { name: "Virar", detail: "Our home ground, close to home", image: "/residential-night.png", href: "/properties?location=virar" },
   { name: "Nalasopara", detail: "Room to find your next move", image: "/real-estate-hero.png", href: "/properties?location=nalasopara" },
   { name: "Vasai", detail: "A growing place to belong", image: "/real-estate-land.png", href: "/properties?location=vasai" },
-  { name: "Mumbai", detail: "Opportunity across the city", image: "/western-suburbs-night.png", href: "/properties?location=mumbai" },
+  { name: "Naigaon", detail: "Quiet streets and everyday comfort", image: "/western-suburbs-night.png", href: "/properties?location=naigaon" },
 ]
 
 export function AarushreeHomepage() {
   const heroVideoRef = useRef<HTMLVideoElement>(null)
+  const [showAllLocations, setShowAllLocations] = useState(false)
+  const visibleLocations = showAllLocations ? locations : locations.slice(0, 2)
   const { data: settingsData } = useSWR("/api/settings", async (url: string) => fetch(url).then((response) => response.json()))
   const settings = settingsData?.settings ?? defaultBusinessSettings
 
@@ -78,7 +80,7 @@ export function AarushreeHomepage() {
         <div className="search-intro"><span className="section-kicker">VIRAR · NALASOPARA · VASAI · MUMBAI</span><p>Begin your search</p></div>
         <form className="search-fields" action="/properties" method="get">
           <label>Looking to <select name="purpose" aria-label="Looking to"><option value="">Any purpose</option><option value="buy">Buy</option><option value="rent">Rent</option><option value="commercial">Commercial</option><option value="investment">Investment</option></select><ChevronDown aria-hidden="true" /></label>
-          <label>Where <select name="location" aria-label="Preferred location" defaultValue="virar"><option value="">All locations</option><optgroup label="Virar & neighbourhoods"><option value="virar">All Virar</option>{virarNeighbourhoodFilters.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}</optgroup><optgroup label="Other areas"><option value="nalasopara">Nalasopara</option><option value="vasai">Vasai</option><option value="mumbai">Mumbai</option></optgroup></select><ChevronDown aria-hidden="true" /></label>
+          <label>Where <select name="location" aria-label="Preferred location"><option value="">All locations</option>{locationFilterGroups.map((group) => <optgroup key={group.value} label={group.label}><option value={group.value}>All {group.label}</option>{group.areas.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}</optgroup>)}</select><ChevronDown aria-hidden="true" /></label>
           <label>Property type <select name="category" aria-label="Property type"><option value="">All properties</option><option value="apartment">Apartment</option><option value="house">House</option><option value="villa">Villa</option><option value="office">Office</option><option value="shop">Shop</option></select><ChevronDown aria-hidden="true" /></label>
           <button className="search-button" type="submit" aria-label="Search properties"><ArrowRight aria-hidden="true" /></button>
         </form>
@@ -118,7 +120,8 @@ export function AarushreeHomepage() {
 
       <section className="locations section-pad" id="locations" aria-labelledby="locations-title">
         <div className="section-heading locations-heading"><div><span className="section-kicker">04 — WHERE WE WORK</span><h2 id="locations-title">A local view.<br /><em>More possibility.</em></h2></div><p>Rooted in Virar West and connected across the wider western suburbs. Find the neighbourhood that feels right to you.</p></div>
-        <div className="location-grid">{locations.map((location, index) => <Link className="location-card" href={location.href} key={location.name} style={{ "--location-image": `url(${location.image})` } as CSSProperties}><span className="location-index">0{index + 1} / 04</span><div><span className="location-pin"><MapPin aria-hidden="true" /> WESTERN SUBURBS</span><h3>{location.name}</h3><p>{location.detail}</p><span className="location-explore">Explore properties <ArrowUpRight aria-hidden="true" /></span></div></Link>)}</div>
+        <div className="location-grid" id="location-grid">{visibleLocations.map((location, index) => <Link className="location-card" href={location.href} key={location.name} style={{ "--location-image": `url(${location.image})` } as CSSProperties}><span className="location-index">0{index + 1} / 04</span><div><span className="location-pin"><MapPin aria-hidden="true" /> WESTERN SUBURBS</span><h3>{location.name}</h3><p>{location.detail}</p><span className="location-explore">Explore properties <ArrowUpRight aria-hidden="true" /></span></div></Link>)}</div>
+        <button type="button" className="button-text location-toggle" aria-expanded={showAllLocations} aria-controls="location-grid" onClick={() => setShowAllLocations((open) => !open)}>{showAllLocations ? "Show fewer locations" : "More locations"} <ChevronDown aria-hidden="true" /></button>
         <div className="service-area-map">
           <div className="service-area-map-heading"><div><span className="section-kicker">OUR VIRAR FOOTPRINT</span><h3>Across <em>all of Virar.</em></h3><p>Explore Virar West, Virar East, and the neighbourhoods in between.</p></div><a href="https://www.google.com/maps/search/?api=1&query=19.4559%2C72.8117" target="_blank" rel="noreferrer">Open map <ArrowUpRight aria-hidden="true" /></a></div>
           <iframe title="Map focused on Virar, including Virar West and Virar East" src="https://maps.google.com/maps?q=19.4559%2C72.8117&t=&z=13&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />

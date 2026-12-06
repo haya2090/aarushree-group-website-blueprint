@@ -5,14 +5,14 @@ import Link from "next/link"
 import useSWR from "swr"
 import { Search, SlidersHorizontal } from "lucide-react"
 import { PropertyCard, type Listing } from "@/components/property-card"
-import { virarNeighbourhoodFilters } from "@/lib/property-location-filters"
+import { locationFilterGroups } from "@/lib/property-location-filters"
 
 type SearchValues = { purpose?: string; location?: string; category?: string; q?: string }
 const fetcher = async (url: string) => { const response = await fetch(url); const data = await response.json(); if (!response.ok) throw Object.assign(new Error(data.error ?? "Unable to load properties."), { status: response.status }); return data }
 
 export function PropertyExplorer({ title = "Explore properties", initial = {} }: { title?: string; initial?: SearchValues }) {
   const [purpose, setPurpose] = useState(initial.purpose ?? "")
-  const [location, setLocation] = useState(initial.location ?? "virar")
+  const [location, setLocation] = useState(initial.location ?? "")
   const [search, setSearch] = useState(initial.q ?? "")
   const [category, setCategory] = useState(initial.category ?? "")
   const [minPrice, setMinPrice] = useState("")
@@ -41,10 +41,10 @@ export function PropertyExplorer({ title = "Explore properties", initial = {} }:
   }
 
   return <main className="portal-main">
-    <section className="page-intro"><span className="section-kicker">VIRAR · NALASOPARA · VASAI · MUMBAI</span><h1>{title.split(" ").slice(0, -1).join(" ")}{" "}<em>{title.split(" ").at(-1)}.</em></h1><p>Search active Aarushree listings across the Vasai–Virar belt and Mumbai. Every listing is managed by our team.</p></section>
+    <section className="page-intro"><span className="section-kicker">PUNE · NASHIK</span><h1>{title.split(" ").slice(0, -1).join(" ")}{" "}<em>{title.split(" ").at(-1)}.</em></h1><p>Search active Aarushree listings across Pune and Nashik. Every listing is managed by our team.</p></section>
     <form className="property-search-form" onSubmit={submit}>
       <label>Looking to<select value={purpose} onChange={(event) => setPurpose(event.target.value)}><option value="">Any purpose</option><option value="buy">Buy</option><option value="rent">Rent</option><option value="commercial">Commercial</option><option value="investment">Investment</option></select></label>
-      <label>Area<select value={location} onChange={(event) => setLocation(event.target.value)}><option value="">All locations</option><optgroup label="Virar & neighbourhoods"><option value="virar">All Virar</option>{virarNeighbourhoodFilters.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}</optgroup><optgroup label="Other areas"><option value="nalasopara">Nalasopara</option><option value="vasai">Vasai</option><option value="mumbai">Mumbai</option></optgroup></select></label>
+      <label>Area<select value={location} onChange={(event) => setLocation(event.target.value)}><option value="">All locations</option>{locationFilterGroups.map((group) => <optgroup key={group.value} label={group.label}><option value={group.value}>All {group.label}</option>{group.areas.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}</optgroup>)}</select></label>
       <label>Property type<select value={category} onChange={(event) => setCategory(event.target.value)}><option value="">Any type</option><option value="apartment">Apartment</option><option value="house">House</option><option value="villa">Villa</option><option value="shop">Shop</option><option value="office">Office</option><option value="showroom">Showroom</option><option value="land">Land</option></select></label>
       <label>Search<input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Area or keyword" /></label>
       <label>Min budget<input value={minPrice} onChange={(event) => setMinPrice(event.target.value)} type="number" min="0" placeholder="₹ minimum" /></label>

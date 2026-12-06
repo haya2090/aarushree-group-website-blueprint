@@ -10,7 +10,7 @@ import { ArrowUpRight, Heart, MapPin } from "lucide-react"
 export type Listing = {
   id: string; propertyCode: string; title: string; purpose: "buy" | "rent" | "commercial" | "investment"; category: string; city: string; locality: string
   priceInr: number; bedrooms: number; bathrooms: number; areaSqFt: number; images: string[]; featured: boolean; description: string
-  availability: string; furnishing: string; amenities: string[]
+  availability: string; furnishing: string; amenities: string[]; video?: string
 }
 
 const formatPrice = (price: number, purpose: string) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(price) + (purpose === "rent" ? " / month" : "")

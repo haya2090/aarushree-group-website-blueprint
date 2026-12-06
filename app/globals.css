@@ -324,6 +324,8 @@ h1, h2, h3, p { margin-top: 0; }
 .detail-heading > strong { color: #e9d6ad; font: 400 25px 'Cormorant Garamond',serif; white-space: nowrap; }
 .detail-heading > strong small { font: 10px 'DM Sans',sans-serif; }
 .detail-gallery { display: grid; grid-template-columns: 1fr 95px; gap: 10px; margin-bottom: 46px; }
+.detail-video { margin-bottom: 46px; }
+.detail-video video { display: block; width: 100%; max-height: 520px; background: #1b1a17; object-fit: cover; }
 .detail-main-image { position: relative; min-height: 390px; background: #1b1a17; }
 .detail-main-image img, .detail-thumbnails img, .gallery-image img { object-fit: cover; }
 .detail-thumbnails { display: flex; flex-direction: column; gap: 10px; }
@@ -1265,7 +1267,7 @@ h2 em { color: var(--primary); font-weight: 400; }
 .search-band::before { background-image:url('/real-estate-search.webp'); }
 .office::before { background-image:url('/western-suburbs-night.png'); }
 .listings::before { background-image:url('/real-estate-listings.webp'); }
-.categories::before { background-image:url('/real-estate-categories.webp'); }
+.site-shell > section.categories::before { background-image:url('/real-estate-categories.webp'); filter:brightness(.66) saturate(.95); opacity:1; }
 .locations::before { background-image:url('/western-suburbs-night.png'); }
 .trust-section::before { background-image:url('/real-estate-guidance.webp'); }
 .testimonials::before { background-image:url('/real-estate-testimonials.webp'); }
@@ -1427,7 +1429,7 @@ h2 em { color: var(--primary); font-weight: 400; }
 
 /* Lighter homepage sections below the hero: warm charcoal surfaces so photography and cards stay readable. */
 .site-shell > section:not(.hero):not(.search-band):not(.contact) { background-color:#1f1d18; }
-.site-shell > section:not(.hero):not(.search-band):not(.contact)::before { filter:blur(6px) brightness(.5) saturate(.6); opacity:.7; }
+.site-shell > section:not(.hero):not(.search-band):not(.contact):not(.categories)::before { filter:blur(6px) brightness(.5) saturate(.6); opacity:.7; }
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .office-copy,
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .listing-empty,
 .site-shell > section:not(.hero):not(.search-band):not(.contact) .review-empty { background:rgba(38,35,29,.84); }
