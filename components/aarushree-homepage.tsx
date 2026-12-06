@@ -27,7 +27,7 @@ const locations = [
 
 export function AarushreeHomepage() {
   const heroVideoRef = useRef<HTMLVideoElement>(null)
-  const [showAllLocations, setShowAllLocations] = useState(false)
+  const [showAllLocations, setShowAllLocations] = useState(true)
   const visibleLocations = showAllLocations ? locations : locations.slice(0, 2)
   const { data: settingsData } = useSWR("/api/settings", async (url: string) => fetch(url).then((response) => response.json()))
   const settings = settingsData?.settings ?? defaultBusinessSettings
