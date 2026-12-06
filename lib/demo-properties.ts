@@ -21,6 +21,16 @@ type DemoProperty = {
 
 const purposeByCategory = { sale: "buy", rent: "rent", investment: "investment" } as const
 
+const residentialImages = ["/residential-night.png", "/luxury-home-night.png", "/real-estate-hero.png", "/western-suburbs-night.png"]
+const demoVideo = "/mumbai-skyline-loop.mp4"
+
+function imagesFor(property: DemoProperty): string[] {
+  if (/plot|land/i.test(property.property_type)) return ["/real-estate-land.png"]
+  if (/commercial|office|shop/i.test(property.property_type)) return ["/commercial-district-night.png"]
+  const start = Array.from(property.id).reduce((sum, character) => sum + character.charCodeAt(0), 0) % residentialImages.length
+  return [residentialImages[start], residentialImages[(start + 1) % residentialImages.length]]
+}
+
 export const demoListings: Listing[] = (demoProperties.properties as DemoProperty[]).map((property) => ({
   id: property.id,
   propertyCode: property.id,
@@ -33,7 +43,8 @@ export const demoListings: Listing[] = (demoProperties.properties as DemoPropert
   bedrooms: property.bedrooms,
   bathrooms: property.bathrooms,
   areaSqFt: property.area_sqft,
-  images: [],
+  images: imagesFor(property),
+  video: demoVideo,
   featured: property.featured,
   description: property.description,
   availability: property.availability,

@@ -324,6 +324,8 @@ h1, h2, h3, p { margin-top: 0; }
 .detail-heading > strong { color: #e9d6ad; font: 400 25px 'Cormorant Garamond',serif; white-space: nowrap; }
 .detail-heading > strong small { font: 10px 'DM Sans',sans-serif; }
 .detail-gallery { display: grid; grid-template-columns: 1fr 95px; gap: 10px; margin-bottom: 46px; }
+.detail-video { margin-bottom: 46px; }
+.detail-video video { display: block; width: 100%; max-height: 520px; background: #1b1a17; object-fit: cover; }
 .detail-main-image { position: relative; min-height: 390px; background: #1b1a17; }
 .detail-main-image img, .detail-thumbnails img, .gallery-image img { object-fit: cover; }
 .detail-thumbnails { display: flex; flex-direction: column; gap: 10px; }
