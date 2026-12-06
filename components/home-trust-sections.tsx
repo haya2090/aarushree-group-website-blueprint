@@ -2,18 +2,18 @@
 
 import Link from "next/link"
 import useSWR from "swr"
-import { ArrowUpRight, ShieldCheck, MapPin, Handshake, CalendarDays } from "lucide-react"
+import { ArrowUpRight, Building2, ShieldCheck, MapPin, Handshake } from "lucide-react"
 
 const fetcher = async (url: string) => { const response = await fetch(url); if (!response.ok) throw new Error("Reviews are unavailable."); return response.json() }
 
 export function WhyAarushree() {
   const reasons = [
-    { icon: MapPin, title: "Local perspective", text: "Rooted in Virar West, with a focus on Virar, Nalasopara, Vasai and Mumbai." },
-    { icon: ShieldCheck, title: "Clear conversations", text: "Understand the property details, current availability and fee structure before you decide." },
-    { icon: Handshake, title: "Personal guidance", text: "Get support through property search, enquiries and next steps." },
-    { icon: CalendarDays, title: "Visit assistance", text: "Request a property visit directly from a listing and track the response." },
+    { icon: Building2, title: "Local Expertise", text: "Based in Virar West, we understand the local property market across Virar, Nalasopara, Vasai and surrounding areas of Mumbai." },
+    { icon: ShieldCheck, title: "Transparent Communication", text: "Get clear information about property details, availability, pricing and service charges before making a decision." },
+    { icon: Handshake, title: "Personalised Guidance", text: "From finding the right property to understanding your options, our team supports you throughout the process." },
+    { icon: MapPin, title: "Where we work", text: "Virar, Nalasopara, Vasai, Naigaon and more." },
   ]
-  return <section className="trust-section section-pad"><div className="section-heading"><div><span className="section-kicker">WHY AARUSHREE GROUP</span><h2>Guidance that feels<br /><em>closer to home.</em></h2></div><p>Our work brings realty, interiors, renovation and turnkey solutions together—so you have a team to talk to at every step.</p></div><div className="trust-grid">{reasons.map(({ icon: Icon, title, text }) => <article className="trust-card" key={title}><Icon aria-hidden="true" /><h3>{title}</h3><p>{text}</p></article>)}</div></section>
+  return <section className="trust-section section-pad"><div className="section-heading"><div><span className="section-kicker">WHY AARUSHREE GROUP</span><h2>Your Property Journey, <em>Guided by People Who Understand Your Needs.</em></h2></div><p>At Aarushree Group, we bring real estate, interior design, renovation and turnkey solutions together. Our goal is to make every step of your property journey simpler, clearer and more convenient.</p></div><div className="trust-grid">{reasons.map(({ icon: Icon, title, text }) => <article className="trust-card" key={title}><Icon aria-hidden="true" /><h3>{title}</h3><p>{text}</p></article>)}</div><p>Whether you are buying a property, designing your interiors or planning a renovation, Aarushree Group is here to help bring your vision to life.</p></section>
 }
 
 export function ClientTestimonials() {
