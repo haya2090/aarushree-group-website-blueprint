@@ -2,7 +2,7 @@ import { NextResponse } from "next/server"
 import { z } from "zod"
 import { apiError } from "@/lib/api-response"
 import { getFirebaseAdmin } from "@/lib/firebase-admin"
-import { getSessionUser, isAdminPhone } from "@/lib/session"
+import { getSessionUser, isAdminUser } from "@/lib/session"
 
 export const runtime = "nodejs"
 const reviewUpdateSchema = z.object({ approved: z.boolean().optional(), name: z.string().trim().min(2).max(100).optional(), quote: z.string().trim().min(20).max(1200).optional() })
@@ -10,7 +10,7 @@ const reviewUpdateSchema = z.object({ approved: z.boolean().optional(), name: z.
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const session = await getSessionUser()
-    if (!session || !isAdminPhone(session.phone_number)) return NextResponse.json({ error: "Admin access required." }, { status: 403 })
+    if (!session || !isAdminUser(session)) return NextResponse.json({ error: "Admin access required." }, { status: 403 })
     const { id } = await params
     const input = reviewUpdateSchema.parse(await request.json())
     const { db } = getFirebaseAdmin()
@@ -27,7 +27,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 export async function DELETE(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const session = await getSessionUser()
-    if (!session || !isAdminPhone(session.phone_number)) return NextResponse.json({ error: "Admin access required." }, { status: 403 })
+    if (!session || !isAdminUser(session)) return NextResponse.json({ error: "Admin access required." }, { status: 403 })
     const { id } = await params
     const { db } = getFirebaseAdmin()
     await db.collection("testimonials").doc(id).delete()

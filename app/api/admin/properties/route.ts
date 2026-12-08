@@ -4,14 +4,14 @@ import { z } from "zod"
 import { apiError } from "@/lib/api-response"
 import { getFirebaseAdmin } from "@/lib/firebase-admin"
 import { propertySchema } from "@/lib/property-schema"
-import { getSessionUser, isAdminPhone } from "@/lib/session"
+import { getSessionUser, isAdminUser } from "@/lib/session"
 import { filterProperties, serializeProperty } from "@/lib/property-data"
 
 export const runtime = "nodejs"
 
 async function requireAdmin() {
   const session = await getSessionUser()
-  return session && isAdminPhone(session.phone_number) ? session : null
+  return session && isAdminUser(session) ? session : null
 }
 
 export async function GET(request: Request) {

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server"
 import { z } from "zod"
 import { apiError } from "@/lib/api-response"
 import { getFirebaseAdmin } from "@/lib/firebase-admin"
-import { getSessionUser, isAdminPhone } from "@/lib/session"
+import { getSessionUser, isAdminUser } from "@/lib/session"
 
 export const runtime = "nodejs"
 const statusSchema = z.object({ status: z.enum(["Requested", "Confirmed", "Reschedule requested", "Completed", "Cancelled"]) })
@@ -10,7 +10,7 @@ const statusSchema = z.object({ status: z.enum(["Requested", "Confirmed", "Resch
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const session = await getSessionUser()
-    if (!session || !isAdminPhone(session.phone_number)) return NextResponse.json({ error: "Admin access required." }, { status: 403 })
+    if (!session || !isAdminUser(session)) return NextResponse.json({ error: "Admin access required." }, { status: 403 })
     const { id } = await params
     const input = statusSchema.parse(await request.json())
     const { db } = getFirebaseAdmin()
