@@ -14,13 +14,15 @@ export async function POST(request: Request) {
     const body = sessionSchema.parse(await request.json())
     const { auth, db } = getFirebaseAdmin()
     const decoded = await auth.verifyIdToken(body.idToken, true)
-    if (!decoded.phone_number) return NextResponse.json({ error: "Verify a mobile number to continue." }, { status: 401 })
+    const hasVerifiedPhone = Boolean(decoded.phone_number)
+    const hasVerifiedEmail = Boolean(decoded.email && decoded.email_verified)
+    if (!hasVerifiedPhone && !hasVerifiedEmail) return NextResponse.json({ error: "Verify your email address to open your dashboard." }, { status: 403 })
     const userRef = db.collection("users").doc(decoded.uid)
     const current = await userRef.get()
     const profileName = body.name?.trim() || decoded.name || current.data()?.name || ""
     await userRef.set({
       uid: decoded.uid,
-      phone: decoded.phone_number,
+      phone: decoded.phone_number ?? "",
       name: profileName,
       email: body.email?.trim() || decoded.email || current.data()?.email || "",
       admin: isAdminPhone(decoded.phone_number),
@@ -36,10 +38,10 @@ export async function POST(request: Request) {
       path: "/",
       maxAge: sessionDurationMs / 1000,
     })
-    return NextResponse.json({ user: { uid: decoded.uid, phone: decoded.phone_number, name: profileName, isAdmin: isAdminPhone(decoded.phone_number) } })
+    return NextResponse.json({ user: { uid: decoded.uid, phone: decoded.phone_number ?? "", name: profileName, isAdmin: isAdminPhone(decoded.phone_number) } })
   } catch (error) {
     if (error instanceof z.ZodError) return NextResponse.json({ error: "Please check your sign-in details." }, { status: 400 })
-    if (error && typeof error === "object" && "code" in error && String(error.code).startsWith("auth/")) return NextResponse.json({ error: "Your verification session has expired. Request a new code and try again." }, { status: 401 })
+    if (error && typeof error === "object" && "code" in error && String(error.code).startsWith("auth/")) return NextResponse.json({ error: "Your verification session has expired. Log in again to continue." }, { status: 401 })
     return apiError(error)
   }
 }

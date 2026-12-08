@@ -22,7 +22,9 @@ export async function getSessionUser(): Promise<DecodedIdToken | null> {
     const cookie = cookieStore.get(sessionCookieName)?.value
     if (!cookie) return null
     const { auth } = getFirebaseAdmin()
-    return await auth.verifySessionCookie(cookie, true)
+    const decoded = await auth.verifySessionCookie(cookie, true)
+    const isVerified = Boolean(decoded.phone_number) || decoded.email_verified === true
+    return isVerified ? decoded : null
   } catch (error) {
     if (error instanceof FirebaseNotConfiguredError) return null
     return null
