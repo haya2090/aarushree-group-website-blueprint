@@ -2,14 +2,14 @@ import { NextResponse } from "next/server"
 import { apiError } from "@/lib/api-response"
 import { getFirebaseAdmin } from "@/lib/firebase-admin"
 import { serializeFirestoreValue } from "@/lib/firestore-json"
-import { getSessionUser, isAdminPhone } from "@/lib/session"
+import { getSessionUser, isAdminUser } from "@/lib/session"
 
 export const runtime = "nodejs"
 
 export async function GET(request: Request) {
   try {
     const session = await getSessionUser()
-    if (!session || !isAdminPhone(session.phone_number)) return NextResponse.json({ error: "Admin access required." }, { status: 403 })
+    if (!session || !isAdminUser(session)) return NextResponse.json({ error: "Admin access required." }, { status: 403 })
     const status = new URL(request.url).searchParams.get("status")
     const { db } = getFirebaseAdmin()
     let query = db.collection("enquiries").limit(300)

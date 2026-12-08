@@ -3,7 +3,7 @@ import { z } from "zod"
 import { apiError } from "@/lib/api-response"
 import { defaultBusinessSettings } from "@/lib/site-settings"
 import { getFirebaseAdmin } from "@/lib/firebase-admin"
-import { getSessionUser, isAdminPhone } from "@/lib/session"
+import { getSessionUser, isAdminUser } from "@/lib/session"
 
 export const runtime = "nodejs"
 const settingsSchema = z.object({
@@ -19,7 +19,7 @@ const settingsSchema = z.object({
 export async function GET() {
   try {
     const session = await getSessionUser()
-    if (!session || !isAdminPhone(session.phone_number)) return NextResponse.json({ error: "Admin access required." }, { status: 403 })
+    if (!session || !isAdminUser(session)) return NextResponse.json({ error: "Admin access required." }, { status: 403 })
     const { db } = getFirebaseAdmin()
     const doc = await db.collection("settings").doc("site").get()
     return NextResponse.json({ settings: { ...defaultBusinessSettings, ...doc.data() } })
@@ -31,7 +31,7 @@ export async function GET() {
 export async function PATCH(request: Request) {
   try {
     const session = await getSessionUser()
-    if (!session || !isAdminPhone(session.phone_number)) return NextResponse.json({ error: "Admin access required." }, { status: 403 })
+    if (!session || !isAdminUser(session)) return NextResponse.json({ error: "Admin access required." }, { status: 403 })
     const settings = settingsSchema.parse(await request.json())
     const { db } = getFirebaseAdmin()
     await db.collection("settings").doc("site").set({ ...settings, updatedAt: new Date(), updatedBy: session.uid }, { merge: true })

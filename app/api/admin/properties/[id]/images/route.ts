@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto"
 import { NextResponse } from "next/server"
 import { apiError } from "@/lib/api-response"
 import { getFirebaseAdmin } from "@/lib/firebase-admin"
-import { getSessionUser, isAdminPhone } from "@/lib/session"
+import { getSessionUser, isAdminUser } from "@/lib/session"
 
 export const runtime = "nodejs"
 const maxImageBytes = 4 * 1024 * 1024
@@ -17,7 +17,7 @@ function validImage(buffer: Buffer, mime: string) {
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const session = await getSessionUser()
-    if (!session || !isAdminPhone(session.phone_number)) return NextResponse.json({ error: "Admin access required." }, { status: 403 })
+    if (!session || !isAdminUser(session)) return NextResponse.json({ error: "Admin access required." }, { status: 403 })
     const { id } = await params
     if (!/^[A-Za-z0-9_-]{1,100}$/.test(id)) return NextResponse.json({ error: "Invalid property ID." }, { status: 400 })
     const form = await request.formData()

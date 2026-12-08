@@ -33,7 +33,7 @@ export async function POST(request: Request) {
       ...input,
       email: input.email || profile?.data()?.email || session?.email || "",
       name: input.name || profile?.data()?.name || "",
-      phone: input.phone || session?.phone_number || "",
+      phone: input.phone || "",
       propertyTitle: property?.data()?.title ?? input.propertyTitle ?? "General enquiry",
       userId: session?.uid ?? null,
       status: "New",

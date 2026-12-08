@@ -4,9 +4,8 @@ import Link from "next/link"
 import useSWR from "swr"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
-import { signOut } from "firebase/auth"
 import { ArrowUpRight, Bookmark, CalendarDays, LogOut, MessageCircle, UserRound } from "lucide-react"
-import { getFirebaseAuth } from "@/lib/firebase-client"
+import { createClient } from "@/lib/supabase/client"
 import { PropertyCard, type Listing } from "@/components/property-card"
 
 const fetcher = async (url: string) => { const response = await fetch(url); const data = await response.json(); if (!response.ok) throw new Error(data.error ?? "Unable to load your account."); return data }
@@ -54,9 +53,7 @@ export function ClientDashboard({ section = "overview" }: { section?: string }) 
   }
 
   async function logout() {
-    await fetch("/api/auth/logout", { method: "POST" })
-    const auth = getFirebaseAuth()
-    if (auth) await signOut(auth).catch(() => undefined)
+    await createClient().auth.signOut()
     router.replace("/")
     router.refresh()
   }

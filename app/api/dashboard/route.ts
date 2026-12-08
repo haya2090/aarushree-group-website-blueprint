@@ -4,7 +4,7 @@ import { apiError } from "@/lib/api-response"
 import { getFirebaseAdmin } from "@/lib/firebase-admin"
 import { serializeFirestoreValue } from "@/lib/firestore-json"
 import { serializeProperty } from "@/lib/property-data"
-import { getSessionUser, isAdminPhone } from "@/lib/session"
+import { getSessionUser, isAdminUser } from "@/lib/session"
 
 export const runtime = "nodejs"
 const profileSchema = z.object({ name: z.string().trim().min(2).max(100), email: z.union([z.string().trim().email().max(160), z.literal("")]) })
@@ -26,8 +26,8 @@ export async function GET() {
     const sortRecent = (docs: FirebaseFirestore.QueryDocumentSnapshot[]) => docs.map((doc) => { const value = doc.data(); return { id: doc.id, propertyTitle: value.propertyTitle ?? "", message: value.message ?? "", status: value.status ?? "", createdAt: serializeFirestoreValue(value.createdAt) } }).sort((a, b) => String(b.createdAt ?? "").localeCompare(String(a.createdAt ?? "")))
     const profile = profileDoc.data() ?? {}
     return NextResponse.json({
-      profile: { uid: session.uid, name: profile.name ?? session.name ?? "", phone: session.phone_number ?? "", email: profile.email ?? session.email ?? "" },
-      isAdmin: isAdminPhone(session.phone_number),
+      profile: { uid: session.uid, name: profile.name ?? session.name ?? "", phone: "", email: profile.email ?? session.email ?? "" },
+      isAdmin: isAdminUser(session),
       savedProperties,
       enquiries: sortRecent(enquirySnapshot.docs),
       visits: visitSnapshot.docs.map((doc) => { const value = doc.data(); return { id: doc.id, propertyTitle: value.propertyTitle ?? "", requestedDate: value.requestedDate ?? "", requestedTime: value.requestedTime ?? "", status: value.status ?? "", createdAt: serializeFirestoreValue(value.createdAt) } }).sort((a, b) => String(b.createdAt ?? "").localeCompare(String(a.createdAt ?? ""))),
@@ -43,7 +43,7 @@ export async function PATCH(request: Request) {
     if (!session) return NextResponse.json({ error: "Sign in to update your profile." }, { status: 401 })
     const input = profileSchema.parse(await request.json())
     const { db } = getFirebaseAdmin()
-    await db.collection("users").doc(session.uid).set({ ...input, uid: session.uid, phone: session.phone_number ?? "", admin: isAdminPhone(session.phone_number), updatedAt: new Date() }, { merge: true })
+    await db.collection("users").doc(session.uid).set({ ...input, uid: session.uid, phone: "", admin: isAdminUser(session), updatedAt: new Date() }, { merge: true })
     return NextResponse.json({ success: true })
   } catch (error) {
     if (error instanceof z.ZodError) return NextResponse.json({ error: "Please enter a valid name and email." }, { status: 400 })

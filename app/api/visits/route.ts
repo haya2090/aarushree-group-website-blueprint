@@ -37,7 +37,7 @@ export async function POST(request: Request) {
     if (!property.exists || property.data()?.availability !== "available") return NextResponse.json({ error: "This property is no longer available." }, { status: 404 })
     const profile = await db.collection("users").doc(session.uid).get()
     const ref = db.collection("propertyVisits").doc()
-    await ref.set({ ...input, propertyTitle: property.data()?.title, userId: session.uid, userName: profile.data()?.name ?? session.name ?? "", phone: session.phone_number, status: "Requested", createdAt: new Date(), updatedAt: new Date() })
+    await ref.set({ ...input, propertyTitle: property.data()?.title, userId: session.uid, userName: profile.data()?.name ?? session.name ?? "", phone: "", status: "Requested", createdAt: new Date(), updatedAt: new Date() })
     return NextResponse.json({ success: true, visitId: ref.id }, { status: 201 })
   } catch (error) {
     if (error instanceof z.ZodError) return NextResponse.json({ error: "Please check your visit request." }, { status: 400 })
