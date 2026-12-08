@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation"
 import {
   createUserWithEmailAndPassword,
   sendEmailVerification,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
   updateProfile,
@@ -43,6 +44,8 @@ export function EmailAuthForm({ mode }: EmailAuthFormProps) {
   const [pendingEmail, setPendingEmail] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState("")
+  const [resetting, setResetting] = useState(false)
+  const [resetSentTo, setResetSentTo] = useState<string | null>(null)
 
   async function createSession(idToken: string) {
     const response = await fetch("/api/auth/session", {
@@ -89,6 +92,39 @@ export function EmailAuthForm({ mode }: EmailAuthFormProps) {
     }
   }
 
+  async function requestPasswordReset(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setError("")
+    const auth = getFirebaseAuth()
+    if (!auth) return setError("Email sign-in is not configured yet. Add the Firebase settings in Vercel Vars.")
+    const trimmedEmail = email.trim()
+    setPending(true)
+    try {
+      await sendPasswordResetEmail(auth, trimmedEmail)
+      setResetSentTo(trimmedEmail)
+    } catch (cause) {
+      const code = getErrorCode(cause)
+      if (code === "auth/user-not-found") return setResetSentTo(trimmedEmail)
+      setError(firebaseErrorMessages[code] ?? (!code && cause instanceof Error ? cause.message : fallbackError))
+    } finally {
+      setPending(false)
+    }
+  }
+
+  if (resetSentTo) return <>
+    <SiteHeader overlay />
+    <main className="auth-page">
+      <Link className="auth-back" href="/"><ArrowLeft aria-hidden="true" /> Back to Aarushree Group</Link>
+      <section className="auth-card" aria-labelledby="auth-heading">
+        <div className="auth-emblem"><MailCheck aria-hidden="true" /></div>
+        <span className="section-kicker">AARUSHREE GROUP · CLIENT ACCOUNT</span>
+        <h1 id="auth-heading">Check your inbox.</h1>
+        <p className="auth-intro">If an account exists for {resetSentTo}, we sent a link to reset its password.</p>
+        <Link className="portal-button" href="/login">Back to log in<ArrowUpRight aria-hidden="true" /></Link>
+      </section>
+    </main>
+  </>
+
   if (pendingEmail) return <>
     <SiteHeader overlay />
     <main className="auth-page">
@@ -100,6 +136,25 @@ export function EmailAuthForm({ mode }: EmailAuthFormProps) {
         <p className="auth-intro">We sent a verification link to {pendingEmail}. Open it to activate your account, then log in to access your dashboard.</p>
         <Link className="portal-button" href="/login">Go to log in<ArrowUpRight aria-hidden="true" /></Link>
         <p className="auth-terms">Didn’t get the email? Check your spam folder, or log in again and we’ll send a new link.</p>
+      </section>
+    </main>
+  </>
+
+  if (resetting) return <>
+    <SiteHeader overlay />
+    <main className="auth-page">
+      <Link className="auth-back" href="/"><ArrowLeft aria-hidden="true" /> Back to Aarushree Group</Link>
+      <section className="auth-card" aria-labelledby="auth-heading">
+        <div className="auth-emblem"><ShieldCheck aria-hidden="true" /></div>
+        <span className="section-kicker">AARUSHREE GROUP · CLIENT ACCOUNT</span>
+        <h1 id="auth-heading">Reset your password.</h1>
+        <p className="auth-intro">Enter the email on your account and we&apos;ll send a link to choose a new password.</p>
+        <form className="portal-form" onSubmit={requestPasswordReset}>
+          <label>Email<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" inputMode="email" required maxLength={160} /></label>
+          {error && <p className="form-error" role="alert">{error}</p>}
+          <button className="portal-button" type="submit" disabled={pending}>{pending ? "Please wait…" : "Send reset link"}<ArrowUpRight aria-hidden="true" /></button>
+        </form>
+        <p className="auth-switch"><button type="button" className="cursor-pointer bg-transparent p-0 underline underline-offset-4 [color:inherit] [font:inherit]" onClick={() => { setError(""); setResetting(false) }}>Back to log in</button></p>
       </section>
     </main>
   </>
@@ -118,6 +173,7 @@ export function EmailAuthForm({ mode }: EmailAuthFormProps) {
           {mode === "signup" && <label>Full name<input value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" required minLength={2} maxLength={100} /></label>}
           <label>Email<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" inputMode="email" required maxLength={160} /></label>
           <label>Password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={mode === "signup" ? "new-password" : "current-password"} required minLength={mode === "signup" ? 8 : 6} maxLength={128} /></label>
+          {mode === "login" && <p className="auth-switch"><button type="button" className="cursor-pointer bg-transparent p-0 underline underline-offset-4 [color:inherit] [font:inherit]" onClick={() => { setError(""); setResetting(true) }}>Forgot password?</button></p>}
           {error && <p className="form-error" role="alert">{error}</p>}
           <button className="portal-button" type="submit" disabled={pending}>{pending ? "Please wait…" : mode === "signup" ? "Create account" : "Log in"}<ArrowUpRight aria-hidden="true" /></button>
         </form>
