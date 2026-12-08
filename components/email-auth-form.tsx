@@ -12,6 +12,13 @@ type EmailAuthFormProps = { mode: "login" | "signup" }
 const sendCodeError = "We couldn’t send a code. Check your email address and try again."
 const rateLimitError = "Too many code requests. Please wait a minute and try again."
 const invalidCodeError = "That code isn’t valid or has expired. Request a new code and try again."
+const sendCodeErrorsByCode: Record<string, string> = {
+  email_address_invalid: "Enter a valid email address.",
+  email_address_not_authorized:
+    "We can’t send sign-in codes to this address yet. Use an approved email address or contact the Aarushree team.",
+  over_email_send_rate_limit: rateLimitError,
+  over_request_rate_limit: rateLimitError,
+}
 
 function getRedirectPath(search: string) {
   const requested = new URLSearchParams(search).get("next")
@@ -36,7 +43,8 @@ export function EmailAuthForm({ mode }: EmailAuthFormProps) {
       },
     })
     if (sendError) {
-      setError(sendError.status === 429 ? rateLimitError : sendCodeError)
+      const knownMessage = sendError.code ? sendCodeErrorsByCode[sendError.code] : undefined
+      setError(knownMessage ?? (sendError.status === 429 ? rateLimitError : sendCodeError))
       return false
     }
     return true
