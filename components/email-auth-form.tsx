@@ -44,7 +44,8 @@ export function EmailAuthForm({ mode }: EmailAuthFormProps) {
     })
     if (sendError) {
       const knownMessage = sendError.code ? sendCodeErrorsByCode[sendError.code] : undefined
-      setError(knownMessage ?? (sendError.status === 429 ? rateLimitError : sendCodeError))
+      console.error("Supabase OTP Error:", sendError)
+      setError(knownMessage ?? ("OTP error (" + sendError.status + "): " + sendError.message))
       return false
     }
     return true
@@ -53,14 +54,18 @@ export function EmailAuthForm({ mode }: EmailAuthFormProps) {
   async function submitEmail(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setError("")
+
     if (mode === "signup" && name.trim().length < 2) {
       setError("Enter your full name to create an account.")
       return
     }
+
+
     const address = email.trim()
     setPending(true)
     const sent = await requestCode(address)
     setPending(false)
+
     if (sent) {
       setCode("")
       setPendingEmail(address)
@@ -184,3 +189,6 @@ export function EmailAuthForm({ mode }: EmailAuthFormProps) {
     </>
   )
 }
+
+
+

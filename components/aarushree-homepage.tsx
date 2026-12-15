@@ -51,6 +51,33 @@ export function AarushreeHomepage() {
     return () => motionPreference.removeEventListener("change", syncPlayback)
   }, [])
 
+  useEffect(() => {
+    const root = document.querySelector(".site-shell")
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
+    const sections = root.querySelectorAll<HTMLElement>(
+      ":scope > section.story, :scope > section.office, :scope > section.listings, :scope > section.categories, :scope > section.locations, :scope > section.brokerage, :scope > section.contact"
+    )
+    if (!sections.length || !("IntersectionObserver" in window)) return
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible")
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" })
+
+    sections.forEach((section) => observer.observe(section))
+    root.classList.add("motion-ready")
+
+    return () => {
+      observer.disconnect()
+      root.classList.remove("motion-ready")
+    }
+  }, [])
+
   return (
     <main className="site-shell">
       <SiteHeader overlay />

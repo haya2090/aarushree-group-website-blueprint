@@ -18,6 +18,9 @@ export function isAdminUser(user: SessionUser | null | undefined) {
 }
 
 export async function getSessionUser(): Promise<SessionUser | null> {
+  if (process.env.NODE_ENV === 'development' && process.env.DEV_AUTH_BYPASS === 'true') {
+    return { uid: 'local-dev-user', email: 'dev@aarushree.local', name: 'Development User' }
+  }
   const supabase = await createClient()
   const { data, error } = await supabase.auth.getUser()
   const user = data.user
@@ -29,3 +32,5 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     name: typeof name === "string" ? name : undefined,
   }
 }
+
+

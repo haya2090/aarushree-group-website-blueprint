@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import Image from "next/image"
 import Link from "next/link"
@@ -6,6 +6,8 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import useSWR, { useSWRConfig } from "swr"
 import { ArrowUpRight, Heart, MapPin } from "lucide-react"
+import { motion } from "motion/react"
+import { getDemoFavouriteIds, setDemoFavouriteIds } from "@/lib/demo-favourites"
 
 export type Listing = {
   id: string; propertyCode: string; title: string; purpose: "buy" | "rent" | "commercial" | "investment"; category: string; city: string; locality: string
@@ -23,7 +25,7 @@ export function PropertyCard({ property }: { property: Listing }) {
     const response = await fetch(url)
     if (!response.ok) return []
     const data = await response.json()
-    return data.propertyIds as string[]
+    return data.previewOnly ? getDemoFavouriteIds() : data.propertyIds as string[]
   })
   const isSaved = savedIds.includes(property.id)
 
@@ -32,18 +34,22 @@ export function PropertyCard({ property }: { property: Listing }) {
     try {
       const response = await fetch("/api/favourites", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ propertyId: property.id, saved: !isSaved }) })
       if (response.status === 401) return router.push(`/login?next=${encodeURIComponent(window.location.pathname)}`)
-      if (!response.ok) throw new Error("Couldn’t update saved properties.")
+      if (!response.ok) throw new Error("Couldnâ€™t update saved properties.")
+      const result = await response.json()
+      if (result.previewOnly) {
+        setDemoFavouriteIds(isSaved ? savedIds.filter((id) => id !== property.id) : [...savedIds, property.id])
+      }
       await mutate("/api/favourites", (ids: string[] = []) => isSaved ? ids.filter((id) => id !== property.id) : [...ids, property.id], { revalidate: false })
     } catch {
-      window.alert("Couldn’t update this saved property. Please try again.")
+      window.alert("Couldnâ€™t update this saved property. Please try again.")
     } finally {
       setBusy(false)
     }
   }
 
-  return <article className="property-card">
+  return <motion.article className="property-card" initial={{ opacity: 0, y: 28, scale: 0.98 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.15 }} whileHover={{ y: -7 }} transition={{ duration: 0.55, ease: "easeOut" }}>
     <Link className="property-image" href={`/properties/${property.id}`} aria-label={`View ${property.title}`}>
-      {property.images?.[0] ? <Image src={property.images[0]} alt={property.title} fill unoptimized sizes="(max-width: 700px) 100vw, 33vw" /> : <span className="property-image-empty">AARUSHREE <small>{property.category}</small></span>}
+      {property.images?.[0] ? <Image src={property.images[0]} alt={property.title} fill unoptimized sizes="(max-width: 700px) 100vw, 33vw" /> : <Image src="/real-estate-listings.webp" alt="Aarushree property" fill unoptimized sizes="(max-width: 700px) 100vw, 33vw" />}
       <span className="property-purpose">{property.purpose}</span>
     </Link>
     <div className="property-card-body">
@@ -54,5 +60,13 @@ export function PropertyCard({ property }: { property: Listing }) {
       <div className="property-facts"><span>{property.bedrooms ? `${property.bedrooms} BHK` : property.category}</span><span>{property.areaSqFt.toLocaleString("en-IN")} sq ft</span></div>
       <Link className="property-details-link" href={`/properties/${property.id}`}>View details <ArrowUpRight aria-hidden="true" /></Link>
     </div>
-  </article>
+  </motion.article>
 }
+
+
+
+
+
+
+
+

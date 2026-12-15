@@ -1,10 +1,7 @@
-import { NextResponse } from "next/server"
-import { FirebaseNotConfiguredError } from "@/lib/firebase-admin"
+﻿import { NextResponse } from "next/server"
 
 export function apiError(error: unknown) {
-  if (error instanceof FirebaseNotConfiguredError) {
-    return NextResponse.json({ error: "Firebase is not configured yet. Add the Firebase project settings in Vercel Vars." }, { status: 503 })
-  }
+  console.error("API error:", error)
   return NextResponse.json({ error: "The request could not be completed." }, { status: 500 })
 }
 
