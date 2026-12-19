@@ -1,7 +1,8 @@
-﻿import "server-only"
+import "server-only"
 
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
 import { createClient } from "@/lib/supabase/server"
-import { demoListings } from "@/lib/demo-properties"
 import type { PropertyInput } from "@/lib/property-schema"
 import { normalizeLocationFilter } from "@/lib/property-location-filters"
 
@@ -12,21 +13,15 @@ export type PropertyRecord = PropertyInput & {
   updatedAt: string
 }
 
-const demoRecords = demoListings.map((listing) => ({
-  ...listing,
-  availability: "available",
-  furnishing: normalizeFurnishing(listing.furnishing),
-  createdAt: "",
-  updatedAt: "",
-})) as PropertyRecord[]
+type DemoPropertySource = Record<string, unknown>
 
 const categoryKeywords: Record<string, string[]> = {
-  apartment: ["apartment", "rk", "studio"],
+  apartment: ["apartment", "flat", "rk", "studio", "bhk"],
   house: ["house"],
   villa: ["villa"],
   shop: ["shop", "retail"],
   office: ["office"],
-  showroom: ["showroom", "retail"],
+  showroom: ["showroom"],
   land: ["land", "plot"],
 }
 
@@ -46,9 +41,94 @@ function normalizeFurnishing(value: unknown): PropertyInput["furnishing"] {
 
   return "not-applicable"
 }
+
 function dateValue(value: unknown) {
   if (value instanceof Date) return value.toISOString()
   return typeof value === "string" ? value : ""
+}
+
+function demoPurpose(source: DemoPropertySource): PropertyInput["purpose"] {
+  const text = `${String(source.category ?? "")} ${String(source.listing_type ?? "")}`.toLowerCase()
+
+  if (text.includes("rent")) return "rent"
+  if (text.includes("commercial")) return "commercial"
+  if (text.includes("investment")) return "investment"
+
+  return "buy"
+}
+
+function demoCategory(source: DemoPropertySource): PropertyInput["category"] {
+  const text = String(source.property_type ?? "").toLowerCase()
+
+  if (text.includes("showroom")) return "showroom"
+  if (text.includes("villa")) return "villa"
+  if (text.includes("house")) return "house"
+  if (text.includes("shop") || text.includes("retail")) return "shop"
+  if (text.includes("office")) return "office"
+  if (text.includes("land") || text.includes("plot")) return "land"
+  if (text.includes("apartment") || text.includes("flat") || text.includes("bhk")) return "apartment"
+
+  return "other"
+}
+
+function mapDemoProperty(source: DemoPropertySource): PropertyRecord {
+  const propertyCode = String(source.id ?? "")
+  const imageUrl = String(source.image_url ?? "").trim()
+  const existingImages = Array.isArray(source.images)
+    ? source.images.filter((image): image is string => typeof image === "string" && /^https?:\/\//i.test(image))
+    : []
+
+  const images = [
+    ...existingImages,
+    ...( /^https?:\/\//i.test(imageUrl) ? [imageUrl] : []),
+  ]
+
+  return {
+    id: `demo-${propertyCode}`,
+    propertyCode: `DEMO-${propertyCode}`,
+    title: String(source.title ?? "Demo Property"),
+    purpose: demoPurpose(source),
+    category: demoCategory(source),
+    city: String(source.city ?? ""),
+    locality: String(source.location ?? source.locality ?? ""),
+    address: String(source.address ?? source.location ?? ""),
+    priceInr: Number(source.price ?? source.price_inr ?? 0),
+    bedrooms: Number(source.bedrooms ?? 0),
+    bathrooms: Number(source.bathrooms ?? 0),
+    areaSqFt: Number(source.area_sqft ?? source.area_sq_ft ?? 0),
+    furnishing: normalizeFurnishing(source.furnishing),
+    description: String(source.description ?? ""),
+    amenities: Array.isArray(source.amenities) ? source.amenities.map(String) : [],
+    images,
+    availability: "available",
+    featured: Boolean(source.featured),
+    createdAt: dateValue(source.created_at ?? source.createdAt),
+    updatedAt: dateValue(source.updated_at ?? source.updatedAt),
+  }
+}
+
+function getDemoProperties(): PropertyRecord[] {
+  const filePath = join(process.cwd(), "data", "demo-properties.json")
+  const parsed = JSON.parse(readFileSync(filePath, "utf8")) as unknown
+
+  if (Array.isArray(parsed)) {
+    return parsed.map((item) => mapDemoProperty(item as DemoPropertySource))
+  }
+
+  if (parsed && typeof parsed === "object") {
+    const root = parsed as Record<string, unknown>
+    const rows = Array.isArray(root.properties)
+      ? root.properties
+      : Array.isArray(root.data)
+        ? root.data
+        : Array.isArray(root.listings)
+          ? root.listings
+          : []
+
+    return rows.map((item) => mapDemoProperty(item as DemoPropertySource))
+  }
+
+  return []
 }
 
 export function serializeProperty(input: unknown): PropertyRecord {
@@ -97,36 +177,29 @@ export async function getProperties({
   includeUnavailable?: boolean
   limit?: number
 } = {}) {
+  const safeLimit = Math.min(Math.max(limit, 1), 500)
   const supabase = await createClient()
-  let query = supabase.from("properties").select("*").limit(
-    Math.min(Math.max(limit, 1), 500),
-  )
 
-  if (!includeUnavailable) {
-    query = query.eq("availability", "available")
-  }
+  const { data, error } = await supabase
+    .from("properties")
+    .select("*")
+    .order("updated_at", { ascending: false })
+    .limit(500)
 
-  const { data, error } = await query
   if (error) throw error
 
-  const originalRecords = (data ?? []).map((row) => serializeProperty(row))
-  const originalIds = new Set(originalRecords.map((property) => property.id))
+  const records = (data ?? []).map((row) => serializeProperty(row))
 
-  const additionalDemoRecords = demoRecords.filter(
-    (property) =>
-      !originalIds.has(property.id) &&
-      (includeUnavailable || property.availability === "available"),
-  )
+  const visibleRecords = includeUnavailable
+    ? records
+    : records.filter((property) => property.availability === "available")
 
-  return [...originalRecords, ...additionalDemoRecords].slice(
-    0,
-    Math.min(Math.max(limit, 1), 500),
-  )
+  return visibleRecords.slice(0, safeLimit)
 }
-
 export async function getPropertyById(id: string): Promise<PropertyRecord | null> {
-  const demoProperty = demoRecords.find((property) => property.id === id)
-  if (demoProperty) return demoProperty
+  if (id.startsWith("demo-")) {
+    return getDemoProperties().find((property) => property.id === id) ?? null
+  }
 
   const supabase = await createClient()
   const { data, error } = await supabase
@@ -198,8 +271,3 @@ export function paginateProperties(items: PropertyRecord[], params: URLSearchPar
     pageSize,
   }
 }
-
-
-
-
-

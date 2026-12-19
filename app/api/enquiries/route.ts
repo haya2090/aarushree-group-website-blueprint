@@ -1,4 +1,4 @@
-﻿import { NextResponse } from "next/server"
+import { NextResponse } from "next/server"
 import { z } from "zod"
 import { apiError } from "@/lib/api-response"
 import { createClient } from "@/lib/supabase/server"
@@ -62,7 +62,6 @@ export async function POST(request: Request) {
         user_id: session?.uid ?? null,
         status: "New",
         internal_notes: "",
-        source: "website",
       })
       .select("id")
       .single()
