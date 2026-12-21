@@ -4,13 +4,14 @@ import { apiError } from "@/lib/api-response"
 import { createClient } from "@/lib/supabase/server"
 import { defaultBusinessSettings } from "@/lib/site-settings"
 import { getSessionUser, isAdminUser } from "@/lib/session"
+import { safeMailtoHref, safeTelHref } from "@/lib/security-validation.mjs"
 
 export const runtime = "nodejs"
 
 const settingsSchema = z.object({
-  phonePrimary: z.string().trim().max(30),
-  phoneSecondary: z.string().trim().max(30),
-  email: z.string().trim().email().max(160),
+  phonePrimary: z.string().trim().max(30).refine((value) => safeTelHref(value) !== null),
+  phoneSecondary: z.string().trim().max(30).refine((value) => value === "" || safeTelHref(value) !== null),
+  email: z.string().trim().max(160).refine((value) => safeMailtoHref(value) !== null),
   whatsapp: z.string().trim().regex(/^\d{10,15}$/),
   address: z.string().trim().min(10).max(300),
   officeHours: z.string().trim().min(3).max(80),

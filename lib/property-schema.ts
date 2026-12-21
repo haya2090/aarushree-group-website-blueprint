@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { isAllowedPropertyMediaUrl } from "@/lib/security-validation.mjs"
 
 export const listingPurposes = ["buy", "rent", "commercial", "investment"] as const
 export const propertyCategories = ["apartment", "house", "villa", "shop", "office", "showroom", "land", "other"] as const
@@ -18,7 +19,8 @@ export const propertySchema = z.object({
   furnishing: z.enum(["furnished", "semi-furnished", "unfurnished", "not-applicable"]).default("not-applicable"),
   description: z.string().trim().min(20).max(6000),
   amenities: z.array(z.string().trim().min(1).max(60)).max(30).default([]),
-  images: z.array(z.string().url()).max(12).default([]),
+  images: z.array(z.string().refine(isAllowedPropertyMediaUrl, "Use HTTPS property media from approved storage.")).max(12).default([]),
+  video: z.string().refine(isAllowedPropertyMediaUrl, "Use HTTPS property media from approved storage.").optional(),
   availability: z.enum(availabilityOptions).default("available"),
   featured: z.boolean().default(false),
 })
