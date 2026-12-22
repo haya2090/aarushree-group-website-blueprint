@@ -99,6 +99,7 @@ function VisitActivityRow({
 export function ClientDashboard({ section = "overview" }: { section?: string }) {
   const router = useRouter()
   const [message, setMessage] = useState("")
+  const [logoutError, setLogoutError] = useState("")
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
 
@@ -164,9 +165,15 @@ export function ClientDashboard({ section = "overview" }: { section?: string }) 
   }
 
   async function logout() {
-    await createClient().auth.signOut()
-    router.replace("/")
-    router.refresh()
+    setLogoutError("")
+    try {
+      const { error } = await createClient().auth.signOut()
+      if (error) throw error
+      router.replace("/")
+      router.refresh()
+    } catch {
+      setLogoutError("We couldn’t sign you out. Check your connection and try again.")
+    }
   }
 
   if (isLoading) {
@@ -230,10 +237,8 @@ export function ClientDashboard({ section = "overview" }: { section?: string }) 
               <ArrowUpRight aria-hidden="true" />
             </Link>
           ))}
-          {data?.isAdmin && (
-            <Link href="/admin"><span>Admin workspace</span><ArrowUpRight aria-hidden="true" /></Link>
-          )}
           <button type="button" onClick={logout}><LogOut aria-hidden="true" /> Log out</button>
+          {logoutError && <small className="form-error" role="alert">{logoutError}</small>}
         </motion.nav>
 
         <section className="account-content" aria-live="polite">
