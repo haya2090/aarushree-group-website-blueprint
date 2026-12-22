@@ -8,6 +8,7 @@ import { ArrowRight, ArrowUpRight, Building2, ChevronDown, MapPin, MoveUpRight, 
 import { FeaturedListings } from "@/components/featured-listings"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { defaultBusinessSettings } from "@/lib/site-settings"
+import { safeMailtoHref, safeTelHref, safeWhatsAppHref } from "@/lib/security-validation.mjs"
 import { locationFilterGroups } from "@/lib/property-location-filters"
 import { ClientTestimonials, PropertyFaq, WhyAarushree } from "@/components/home-trust-sections"
 
@@ -31,6 +32,10 @@ export function AarushreeHomepage() {
   const visibleLocations = showAllLocations ? locations : locations.slice(0, 2)
   const { data: settingsData } = useSWR("/api/settings", async (url: string) => fetch(url).then((response) => response.json()))
   const settings = settingsData?.settings ?? defaultBusinessSettings
+  const primaryPhoneHref = safeTelHref(settings.phonePrimary)
+  const secondaryPhoneHref = safeTelHref(settings.phoneSecondary)
+  const emailHref = safeMailtoHref(settings.email)
+  const whatsappHref = safeWhatsAppHref(settings.whatsapp)
 
   useEffect(() => {
     const video = heroVideoRef.current
@@ -126,10 +131,10 @@ export function AarushreeHomepage() {
           <p>Realty, interiors, renovation and turnkey solutions—together, with a personal touch. Serving Virar, Nalasopara, Vasai and all across Mumbai.</p>
           <address>{settings.address}</address>
           <div className="office-contact">
-            <a href={`tel:${settings.phonePrimary.replace(/\s/g, "")}`}>{settings.phonePrimary}</a>
-            <a href={`tel:${settings.phoneSecondary.replace(/\s/g, "")}`}>{settings.phoneSecondary}</a>
-            <a href={`mailto:${settings.email}`}>{settings.email}</a>
-            <a href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp our team <ArrowUpRight aria-hidden="true" /></a>
+            {primaryPhoneHref && <a href={primaryPhoneHref}>{settings.phonePrimary}</a>}
+            {secondaryPhoneHref && <a href={secondaryPhoneHref}>{settings.phoneSecondary}</a>}
+            {emailHref && <a href={emailHref}>{settings.email}</a>}
+            {whatsappHref && <a href={whatsappHref} target="_blank" rel="noreferrer">WhatsApp our team <ArrowUpRight aria-hidden="true" /></a>}
           </div>
           <span className="office-hours">OFFICE HOURS <strong>{settings.officeHours}</strong></span>
         </div>

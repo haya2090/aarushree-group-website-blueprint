@@ -8,6 +8,7 @@ import useSWR, { useSWRConfig } from "swr"
 import { ArrowUpRight, Heart, MapPin } from "lucide-react"
 import { motion } from "motion/react"
 import { getDemoFavouriteIds, setDemoFavouriteIds } from "@/lib/demo-favourites"
+import { safePropertyMediaUrl } from "@/lib/security-validation.mjs"
 
 export type Listing = {
   id: string; propertyCode: string; title: string; purpose: "buy" | "rent" | "commercial" | "investment"; category: string; city: string; locality: string; address?: string
@@ -28,6 +29,7 @@ export function PropertyCard({ property }: { property: Listing }) {
     return data.previewOnly ? getDemoFavouriteIds() : data.propertyIds as string[]
   })
   const isSaved = savedIds.includes(property.id)
+  const image = safePropertyMediaUrl(property.images?.[0])
 
   async function toggleSaved() {
     setBusy(true)
@@ -49,7 +51,7 @@ export function PropertyCard({ property }: { property: Listing }) {
 
   return <motion.article className="property-card" initial={{ opacity: 0, y: 28, scale: 0.98 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.15 }} whileHover={{ y: -7 }} transition={{ duration: 0.55, ease: "easeOut" }}>
     <Link className="property-image" href={`/properties/${property.id}`} aria-label={`View ${property.title}`}>
-      {property.images?.[0] ? <Image src={property.images[0]} alt={property.title} fill unoptimized sizes="(max-width: 700px) 100vw, 33vw" /> : <Image src="/real-estate-listings.webp" alt="Aarushree property" fill unoptimized sizes="(max-width: 700px) 100vw, 33vw" />}
+      {image ? <Image src={image} alt={property.title} fill unoptimized sizes="(max-width: 700px) 100vw, 33vw" /> : <Image src="/real-estate-listings.webp" alt="Aarushree property" fill unoptimized sizes="(max-width: 700px) 100vw, 33vw" />}
       <span className="property-purpose">{property.purpose}</span>{(property.id.startsWith("demo-") || property.propertyCode.startsWith("DEMO-")) && <span className="property-demo-badge">DEMO SAMPLE</span>}
     </Link>
     <div className="property-card-body">

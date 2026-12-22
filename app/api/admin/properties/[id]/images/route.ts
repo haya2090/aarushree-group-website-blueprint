@@ -3,6 +3,7 @@ import { NextResponse } from "next/server"
 import { apiError } from "@/lib/api-response"
 import { createClient } from "@/lib/supabase/server"
 import { getSessionUser, isAdminUser } from "@/lib/session"
+import { isAllowedPropertyMediaUrl, safePropertyMediaUrl } from "@/lib/security-validation.mjs"
 
 export const runtime = "nodejs"
 
@@ -112,12 +113,15 @@ export async function POST(
       .getPublicUrl(objectPath)
 
     const imageUrl = publicUrlData.publicUrl
+    if (!isAllowedPropertyMediaUrl(imageUrl)) {
+      return NextResponse.json({ error: "The uploaded image URL is not on approved storage." }, { status: 500 })
+    }
     const images = Array.isArray(property.images) ? property.images : []
 
     const { error: updateError } = await supabase
       .from("properties")
       .update({
-        images: [...images, imageUrl],
+        images: [...images.map((image) => safePropertyMediaUrl(image)).filter((image): image is string => image !== null), imageUrl],
         updated_at: new Date().toISOString(),
       })
       .eq("id", id)

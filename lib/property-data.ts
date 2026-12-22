@@ -5,6 +5,7 @@ import { join } from "node:path"
 import { createClient } from "@/lib/supabase/server"
 import type { PropertyInput } from "@/lib/property-schema"
 import { normalizeLocationFilter } from "@/lib/property-location-filters"
+import { safePropertyMediaUrl } from "@/lib/security-validation.mjs"
 
 export type PropertyRecord = PropertyInput & {
   id: string
@@ -75,12 +76,12 @@ function mapDemoProperty(source: DemoPropertySource): PropertyRecord {
   const propertyCode = String(source.id ?? "")
   const imageUrl = String(source.image_url ?? "").trim()
   const existingImages = Array.isArray(source.images)
-    ? source.images.filter((image): image is string => typeof image === "string" && /^https?:\/\//i.test(image))
+    ? source.images.map((image) => safePropertyMediaUrl(image)).filter((image): image is string => image !== null)
     : []
 
   const images = [
     ...existingImages,
-    ...( /^https?:\/\//i.test(imageUrl) ? [imageUrl] : []),
+    ...(safePropertyMediaUrl(imageUrl) ? [safePropertyMediaUrl(imageUrl)!] : []),
   ]
 
   return {
@@ -100,6 +101,7 @@ function mapDemoProperty(source: DemoPropertySource): PropertyRecord {
     description: String(source.description ?? ""),
     amenities: Array.isArray(source.amenities) ? source.amenities.map(String) : [],
     images,
+    video: safePropertyMediaUrl(source.video) ?? undefined,
     availability: "available",
     featured: Boolean(source.featured),
     createdAt: dateValue(source.created_at ?? source.createdAt),
@@ -161,8 +163,9 @@ export function serializeProperty(input: unknown): PropertyRecord {
     description: String(record.description ?? ""),
     amenities: Array.isArray(record.amenities) ? record.amenities.map(String) : [],
     images: Array.isArray(record.images)
-      ? record.images.filter((image): image is string => typeof image === "string")
+      ? record.images.map((image) => safePropertyMediaUrl(image)).filter((image): image is string => image !== null)
       : [],
+    video: safePropertyMediaUrl(record.video) ?? undefined,
     availability: (record.availability ?? "available") as PropertyInput["availability"],
     featured: Boolean(record.featured),
     createdAt: dateValue(record.created_at ?? record.createdAt),
